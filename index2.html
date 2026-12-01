@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14070a">
+<title>Primer diciembre juntos ♡</title>
+<style>
+:root{
+  --bg: #14070a;
+  --panel-bg: rgba(28, 11, 16, 0.9);
+  --red: #d92b35;
+  --dark-red: #821720;
+  --white: #ffffff;
+  --card-white: #fdfbf7;
+  --gold-grad: linear-gradient(135deg, #f7df94 0%, #dfa62e 100%);
+  --line: rgba(255, 255, 255, 0.14);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--white);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:radial-gradient(circle at 50% 10%, #33101a 0%, var(--bg) 75%);
+  background-attachment: fixed;
+}
+button{font:inherit}
+.wrap{width:min(960px,calc(100% - 28px));margin:auto}
+
+header{text-align:center;padding:32px 0 18px}
+.eyebrow{font:.78rem Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#f0a8b8;margin-bottom:8px}
+h1{font-size:clamp(2.8rem,8vw,4.5rem);font-weight:800;color:var(--white);margin:0 0 8px;letter-spacing:-0.03em}
+.tagline{font-size:1rem;color:#e0b6c0;max-width:500px;margin:0 auto;line-height:1.5}
+.header-sign{font-style:italic;color:#f3c68f;font-size:0.95rem;margin-top:6px}
+
+/* BOTÓN DE MÚSICA DE FONDO FLOTANTE */
+.music-toggle{
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(217, 43, 53, 0.9);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 10px 16px;
+  border-radius: 99px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  z-index: 99;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(5px);
+  transition: transform 0.2s, background 0.2s;
+}
+.music-toggle:hover{ transform: scale(1.05); background: #bd2029; }
+
+.panel{background:var(--panel-bg);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,0.55)}
+.welcome{max-width:600px;margin:25px auto;padding:35px 25px;text-align:center;position:relative}
+
+.envelope-button{width:180px;height:135px;border:0;background:none;position:relative;cursor:pointer;margin:15px auto 10px;display:block;filter:drop-shadow(0 10px 15px rgba(0,0,0,0.45));transition:transform .2s}
+.envelope-button:hover{transform:translateY(-4px) scale(1.02)}
+.env-back{position:absolute;left:4px;right:4px;bottom:0;height:105px;background:#a81e28;border-radius:8px 8px 12px 12px}
+.env-left,.env-right{position:absolute;bottom:0;width:0;height:0;border-style:solid;z-index:1}
+.env-left{left:4px;border-width:105px 86px 0 0;border-color:#c42732 transparent transparent}
+.env-right{right:4px;border-width:105px 0 0 86px;border-color:#d92b35 transparent transparent}
+.env-flap{position:absolute;top:28px;left:4px;width:0;height:0;border-left:86px solid transparent;border-right:86px solid transparent;border-top:60px solid #7c151d;z-index:2}
+.seal{position:absolute;z-index:3;left:calc(50% - 18px);top:72px;width:36px;height:36px;border-radius:50%;background:#fff5f5;color:#b52933;display:grid;place-items:center;font-size:18px;font-weight:bold;box-shadow:0 3px 8px rgba(0,0,0,0.2)}
+
+.hint{font-size:.92rem;color:#e0b6c0;margin:15px 0 0}
+.letter{max-width:520px;margin:20px auto 0;padding:26px;background:#fff;color:#2c1b21;border-radius:16px;text-align:left;line-height:1.75;box-shadow:0 12px 32px rgba(0,0,0,0.35)}
+.letter h2{text-align:center;color:#c42732;font-size:1.55rem;font-weight:700;margin:0 0 15px}
+.letter p{margin:0 0 12px}
+.sign{color:#c42732;font-weight:bold;font-style:italic}
+
+.btn{border:0;border-radius:99px;padding:13px 26px;cursor:pointer;font-weight:700;transition:.2s}
+.btn-main{background:var(--red);color:white;box-shadow:0 6px 18px rgba(217,43,53,0.45)}
+.btn-main:hover{background:#bd2029;transform:translateY(-2px)}
+
+.calendar{padding:10px 0 55px}
+.progress{max-width:400px;margin:0 auto 28px}
+.progress-head{display:flex;justify-content:space-between;color:#e0b6c0;font-size:.82rem;margin-bottom:8px;font-weight:500}
+.track{height:7px;border-radius:20px;background:rgba(255,255,255,0.12);overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg, #d92b35, #f7df94);border-radius:20px;transition:width .35s ease}
+
+/* COLLAGE / BENTO GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4, minmax(0, 1fr));
+  grid-auto-rows:105px;
+  grid-auto-flow:dense;
+  gap:12px;
+  max-width:860px;
+  margin:auto;
+}
+
+@media(min-width:700px){
+  .grid{
+    grid-template-columns:repeat(6, minmax(0, 1fr));
+    grid-auto-rows:115px;
+    gap:14px;
+  }
+}
+
+.day{
+  border:0;
+  border-radius:16px;
+  position:relative;
+  cursor:pointer;
+  transition:transform .2s ease, box-shadow .2s ease;
+  padding:14px 16px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:flex-start;
+  box-shadow:0 8px 20px rgba(0,0,0,0.35);
+}
+
+.day:hover{
+  transform:translateY(-4px) scale(1.015);
+  box-shadow:0 14px 28px rgba(0,0,0,0.5);
+  z-index:3;
+}
+
+.span-1x1 { grid-column: span 1; grid-row: span 1; }
+.span-2x1 { grid-column: span 2; grid-row: span 1; }
+.span-1x2 { grid-column: span 1; grid-row: span 2; }
+.span-2x2 { grid-column: span 2; grid-row: span 2; }
+
+.day.theme-red { background: var(--red); color: var(--white); }
+.day.theme-dark-red { background: var(--dark-red); color: var(--white); }
+.day.theme-white { background: var(--card-white); color: #821720; }
+
+.day .number{
+  font-size:2.3rem;
+  font-weight:800;
+  line-height:0.95;
+  z-index:2;
+  letter-spacing:-0.03em;
+}
+.span-2x1 .number, .span-1x2 .number { font-size: 2.7rem; }
+
+.day .status-dot{
+  position:absolute;
+  top:12px;
+  right:14px;
+  font-size:1rem;
+  font-weight:bold;
+  background: rgba(0, 0, 0, 0.2);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+}
+
+.day.gift-box {
+  background: var(--gold-grad);
+  color: #422902;
+  box-shadow: 0 12px 30px rgba(223, 166, 46, 0.38);
+}
+
+.day.gift-box::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%; transform: translateX(-50%);
+  width: 24px; background: rgba(255, 255, 255, 0.55);
+  z-index: 1;
+}
+.day.gift-box::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  top: 50%; transform: translateY(-50%);
+  height: 24px; background: rgba(255, 255, 255, 0.55);
+  z-index: 1;
+}
+
+.gift-bow {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2.4rem; z-index: 2;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.2));
+  pointer-events: none;
+}
+
+.gift-tag {
+  position: absolute;
+  top: 12px; left: 12px;
+  background: #ffffff; color: #821720;
+  font-size: 0.68rem; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 99px;
+  z-index: 3; box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+.day.gift-box .number { font-size: 3.8rem; color: #3d2400; text-shadow: 0 2px 10px rgba(255,255,255,0.6); }
+.day.gift-11 .number { font-size: 4.3rem; }
+.day.today{ outline:3px solid #ffffff; outline-offset:2px; }
+
+.note{text-align:center;color:#cfa8b2;font-size:.86rem;line-height:1.5;max-width:520px;margin:26px auto 0}
+
+.backdrop{position:fixed;inset:0;background:rgba(10,3,6,0.82);backdrop-filter:blur(6px);z-index:10;display:grid;place-items:center;padding:18px}
+.modal{width:min(100%,540px);max-height:88vh;overflow:auto;padding:30px 24px;position:relative;background:#210d14;border:1px solid rgba(255,255,255,0.18);color:var(--white)}
+.close{position:absolute;right:15px;top:15px;border:0;border-radius:50%;width:34px;height:34px;background:rgba(255,255,255,0.12);color:var(--white);cursor:pointer;font-size:1.2rem;display:grid;place-items:center;transition:background .2s}
+.close:hover{background:rgba(255,255,255,0.25)}
+
+.modal-date{text-align:center;color:#f3c68f;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px;font-weight:700}
+.modal h2{text-align:center;color:var(--white);font-weight:700;font-size:1.65rem;margin:0 0 18px}
+.modal-body{text-align:center;line-height:1.8;white-space:pre-line;color:#f5eaee;font-size:0.98rem}
+.pending{padding:24px;background:rgba(255,255,255,0.06);border:1px dashed rgba(255,255,255,0.25);border-radius:14px;color:#e0b6c0}
+
+/* ESTILOS DE CORAZONES PARA EL DÍA 2 */
+.hearts-wrap{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:16px;
+  margin-top:10px;
+}
+.heart-card{
+  position:relative;
+  width:142px;
+  height:130px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  transition:transform .25s ease;
+}
+.heart-card:hover{ transform:scale(1.07); }
+.heart-card svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  filter:drop-shadow(0 8px 16px rgba(217,43,53,0.4));
+}
+.heart-card span{
+  position:relative;
+  z-index:2;
+  color:#ffffff;
+  font-weight:700;
+  font-size:0.82rem;
+  line-height:1.25;
+  padding:0 22px 12px;
+  text-shadow:0 1px 4px rgba(0,0,0,0.35);
+}
+.heart-card.gold svg{ filter:drop-shadow(0 8px 16px rgba(223,166,46,0.4)); }
+.heart-card.gold span{
+  color:#3d2400;
+  text-shadow:0 1px 2px rgba(255,255,255,0.5);
+}
+
+/* ESTILOS DEL DISCO DE VINILO PARA EL DÍA 4 */
+.vinyl-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin: 10px auto;
+}
+.turntable {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  background: #111;
+  border-radius: 50%;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.6), inset 0 0 15px rgba(255,255,255,0.1);
+  display: grid;
+  place-items: center;
+  border: 4px solid #2a111a;
+}
+.vinyl-record {
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(circle, #d92b35 0%, #d92b35 22%, #111 23%, #111 32%, #222 33%, #111 48%, #111 50%, #1a1a1a 75%, #000 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  display: grid;
+  place-items: center;
+  position: relative;
+  /* Animación pausada por defecto */
+  animation: spin 3s linear infinite;
+  animation-play-state: paused;
+}
+.vinyl-record.playing {
+  animation-play-state: running;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.vinyl-label {
+  width: 55px;
+  height: 55px;
+  background: #f7df94;
+  border-radius: 50%;
+  border: 2px dashed #821720;
+  display: grid;
+  place-items: center;
+}
+.vinyl-center-hole {
+  width: 12px;
+  height: 12px;
+  background: #111;
+  border-radius: 50%;
+}
+/* Brazo del tornamesa */
+.tonearm {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  width: 12px;
+  height: 90px;
+  background: linear-gradient(90deg, #ccc, #777);
+  border-radius: 4px;
+  transform-origin: top center;
+  transform: rotate(20deg);
+  transition: transform 0.4s ease;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.4);
+  z-index: 5;
+}
+.tonearm.playing {
+  transform: rotate(-10deg);
+}
+
+.vinyl-btn {
+  background: var(--red);
+  color: white;
+  border: 0;
+  padding: 8px 20px;
+  border-radius: 99px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(217,43,53,0.4);
+  transition: background 0.2s, transform 0.1s;
+}
+.vinyl-btn:hover { background: #bd2029; transform: scale(1.05); }
+
+footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" src="christmas.mp3" preload="auto" loop></audio>
+<audio id="song1Audio" src="song1.mp3" preload="auto"></audio>
+
+<button class="music-toggle" id="musicToggle">
+  <span>🎵</span> <span id="musicText">Reproducir música</span>
+</button>
+
+<header class="wrap">
+ <div class="eyebrow">Este diciembre, cada mañana tienes una sorpresa</div>
+ <h1>Alondra</h1>
+ <p class="tagline">24 días en los que te recuerdo lo mucho que te quiero.</p>
+ <div class="header-sign">Con cariño, Santiago ♡</div>
+</header>
+
+<main class="wrap">
+ <section class="welcome panel" id="welcome">
+  <button class="envelope-button" id="envelope" aria-label="Abrir carta">
+   <span class="env-back"></span><span class="env-left"></span><span class="env-right"></span>
+   <span class="env-flap"></span><span class="seal">♡</span>
+  </button>
+  <p class="hint" id="hint">Toca el sobre para abrir tu carta</p>
+  <div class="letter hidden" id="letter">
+   <h2>¡Comenzó diciembre! 🎄♡</h2>
+   <p>¡Llegó diciembre! Y eso significa que algo muy especial te espera adentro…</p>
+   <p>Preparé este pequeño calendario pensando en ti. Cada día encontrarás una sorpresita, un mensajito o algún detalle que espero que te haga sonreír.</p>
+   <p>No puedes abrirlos todos de una vez, tendrás que descubrirlos poquito a poquito. Hay algunas sorpresas que estoy guardando especialmente para ti. 🤭</p>
+   <p>Así que disfruta cada día, porque aunque sean pequeños detalles, todos tienen algo en común: están hechos con mucho cariño para ti.</p>
+   <p class="sign">Con cariño,<br>Santiago. ♡</p>
+   <div style="text-align:center;margin-top:18px"><button class="btn btn-main" id="go">Abrir mi diciembre ♡</button></div>
+  </div>
+ </section>
+
+ <section class="calendar hidden" id="calendar">
+  <div class="progress">
+   <div class="progress-head"><span>Sorpresas descubiertas</span><span id="count">0 / 24</span></div>
+   <div class="track"><div class="fill" id="fill"></div></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Cada día se desbloquea una nueva ventanita. Toca el día que corresponda para ver tu sorpresa. ♡</p>
+ </section>
+</main>
+
+<div class="backdrop hidden" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <article class="modal panel">
+  <button class="close" id="close" aria-label="Cerrar">×</button>
+  <div class="modal-date" id="modalDate"></div>
+  <h2 id="modalTitle"></h2>
+  <div class="modal-body" id="modalBody"></div>
+ </article>
+</div>
+
+<footer>Hecho con cariño, para Alondra ♡</footer>
+
+<script>
+const CALENDAR_YEAR = 2026;
+const STORAGE_KEY = "primer-diciembre-juntos-v10-opened";
+
+function makeHeartCard(label, color, isGold = false) {
+  return `
+    <div class="heart-card${isGold ? ' gold' : ''}">
+      <svg viewBox="0 0 100 90" aria-hidden="true">
+        <path d="M50 86 C50 86 6 58 6 28 C6 13 18 4 31 4 C40 4 47 9 50 16 C53 9 60 4 69 4 C82 4 94 13 94 28 C94 58 50 86 50 86 Z" fill="${color}"/>
+      </svg>
+      <span>${label}</span>
+    </div>
+  `;
+}
+
+const GIFTS = {
+  1: {
+    title: "¡Bienvenida a nuestro diciembre! ♡",
+    text: "¡Bienvenida a nuestro primer diciembre juntos! 🎄♡\n\nQuería empezar este mes regalándote algo diferente: un pequeño detalle para acompañarte durante estos 24 días.\n\nOjalá cada ventanita te saque una sonrisa. Y aunque algunas sorpresas sean pequeñitas, quiero que sepas que las preparé pensando en ti.\n\nTe amo\n\nCon cariño,\nSantiago ♡"
+  },
+  2: {
+    title: "5 cosas que amo de ti ♡",
+    html: `
+      <p style="margin:0 0 16px;color:#e0b6c0;font-size:0.93rem;">Cada día encuentro más razones para quererte, pero hoy quería recordarte estas cinco:</p>
+      <div class="hearts-wrap">
+        ${makeHeartCard("Tus ojos", "#d92b35")}
+        ${makeHeartCard("Tu personalidad", "#9e1c26")}
+        ${makeHeartCard("Tu carita", "#d92b35")}
+        ${makeHeartCard("Tu pelo", "#9e1c26")}
+        ${makeHeartCard("Cómo me tratas cuando estamos juntos", "#e8b948", true)}
+      </div>
+      <p style="margin:18px 0 0;color:#f3c68f;font-style:italic;font-size:0.9rem;">Con cariño, Santiago ♡</p>
+    `
+  },
+  3: {
+    title: "Nuestra primer salida ",
+    html: `
+      <p style="margin:0 0 12px;color:#e0b6c0;font-size:0.95rem;">¿Te acuerdas de este día? Fue la primera vez que nos agarramos de la mano…</p>
+      <div style="margin: 14px auto; width: 100%; max-width: 240px; border-radius: 12px; overflow: hidden; border: 2px solid rgba(255,255,255,0.2); box-shadow: 0 8px 20px rgba(0,0,0,0.4); background: #000;">
+        <img src="zoo.jpg" alt="Nuestro día en el zoológico" style="width: 100%; height: auto; display: block;">
+      </div>
+      <p style="margin:14px 0 0;color:#f3c68f;font-style:italic;font-size:0.9rem;">Ese día supe que no te quería soltar nunca. ♡</p>
+    `
+  },
+  4: {
+    title: "Nuestra canción 🎶",
+    html: `
+      <p style="margin:0 0 14px;color:#e0b6c0;font-size:0.95rem;">Hay canciones que simplemente describen lo que uno siente. Cada vez que escucho esta, pienso en ti.</p>
+      <div class="vinyl-container">
+        <div class="turntable">
+          <div class="tonearm" id="tonearm"></div>
+          <div class="vinyl-record" id="vinylRecord">
+            <div class="vinyl-label">
+              <div class="vinyl-center-hole"></div>
+            </div>
+          </div>
+        </div>
+        <p style="margin:0;font-weight:700;color:#f3c68f;font-size:0.95rem;">Risk It All — Bruno Mars</p>
+        <button class="vinyl-btn" id="vinylPlayBtn">▶ Reproducir</button>
+      </div>
+      <p style="margin:14px 0 0;color:#e0b6c0;font-size:0.88rem;font-style:italic;">Esta canción es sobre estar dispuesto a arriesgarlo todo por alguien especial. Y por ti, lo haría sin pensarlo. ♡</p>
+    `
+  },
+  11: {
+    title: "¡Nuestro primer mes juntos! ♡",
+    text: "¡Feliz primer mes, mi amor! 🥂✨\n\nHoy cumplimos nuestro primer mes juntos y no puedo estar más feliz de compartirlo contigo. Gracias por cada risa, cada momento y por hacer este diciembre tal especial.\n\n¡Por muchos meses más a tu lado! Te quiero muchísimo. ♡"
+  },
+  24: {
+    title: "¡Feliz Nochebuena! 🎄✨",
+    text: "¡Llegó Nochebuena! 🎁\n\nEspero que hayas disfrutado cada uno de estos 24 días. Eres el mejor regalo que me pudo dar este año.\n\n¡Feliz Navidad, Alondra! Con todo mi cariño, Santiago. ♡"
+  }
+};
+
+const COLLAGE_LAYOUT = [
+  { day: 7,  span: "span-1x1", theme: "theme-white" },
+  { day: 15, span: "span-1x1", theme: "theme-dark-red" },
+  { day: 1,  span: "span-2x1", theme: "theme-red" },
+  { day: 22, span: "span-1x1", theme: "theme-white" },
+  { day: 10, span: "span-1x1", theme: "theme-red" },
+
+  { day: 11, span: "span-2x2", theme: "gift-box gift-11", tag: "NUESTRO MES" },
+  { day: 4,  span: "span-1x1", theme: "theme-white" },
+  { day: 19, span: "span-1x2", theme: "theme-white" },
+  { day: 9,  span: "span-2x1", theme: "theme-red" },
+
+  { day: 20, span: "span-1x1", theme: "theme-dark-red" },
+  { day: 13, span: "span-1x1", theme: "theme-white" },
+  { day: 18, span: "span-1x1", theme: "theme-white" },
+  { day: 2,  span: "span-1x1", theme: "theme-white" },
+
+  { day: 16, span: "span-1x1", theme: "theme-white" },
+  { day: 5,  span: "span-2x1", theme: "theme-red" },
+  { day: 24, span: "span-2x2", theme: "gift-box", tag: "NOCHEBUENA" },
+  { day: 8,  span: "span-1x1", theme: "theme-dark-red" },
+
+  { day: 14, span: "span-1x1", theme: "theme-red" },
+  { day: 3,  span: "span-1x1", theme: "theme-white" },
+  { day: 21, span: "span-2x1", theme: "theme-dark-red" },
+
+  { day: 12, span: "span-2x1", theme: "theme-white" },
+  { day: 6,  span: "span-1x1", theme: "theme-red" },
+  { day: 17, span: "span-1x1", theme: "theme-dark-red" },
+  { day: 23, span: "span-2x1", theme: "theme-red" }
+];
+
+const opened = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+const grid = document.getElementById("grid");
+const today = new Date();
+
+function currentDay(){
+  if(today.getFullYear() !== CALENDAR_YEAR || today.getMonth() !== 11) return 0;
+  return today.getDate();
+}
+
+function render(){
+  grid.innerHTML = "";
+  const maxDay = currentDay();
+
+  COLLAGE_LAYOUT.forEach(item => {
+    const day = item.day;
+    const unlocked = day <= maxDay;
+    const isGift = day === 11 || day === 24;
+
+    const button = document.createElement("button");
+    button.className = `day ${item.span} ${item.theme}` + (day === maxDay ? " today" : "");
+
+    if (isGift) {
+      const tag = document.createElement("span");
+      tag.className = "gift-tag";
+      tag.textContent = item.tag;
+
+      const bow = document.createElement("span");
+      bow.className = "gift-bow";
+      bow.textContent = "🎀";
+
+      button.append(tag, bow);
+    }
+
+    if (opened.has(day)) {
+      const check = document.createElement("span");
+      check.className = "status-dot";
+      check.textContent = "✓";
+      button.append(check);
+    }
+
+    const number = document.createElement("span");
+    number.className = "number";
+    number.textContent = String(day);
+    button.append(number);
+
+    button.addEventListener("click", () => handleCardClick(day, unlocked));
+    grid.append(button);
+  });
+
+  document.getElementById("count").textContent = `${opened.size} / 24`;
+  document.getElementById("fill").style.width = `${Math.min(opened.size/24*100,100)}%`;
+}
+
+// Variable para controlar la canción del día 4 y pausarla si cierran el modal
+let currentSongAudio = null;
+
+function handleCardClick(day, unlocked){
+  const title = document.getElementById("modalTitle");
+  const body = document.getElementById("modalBody");
+  document.getElementById("modalDate").textContent = `DICIEMBRE ${day} · ${CALENDAR_YEAR}`;
+
+  if (!unlocked) {
+    title.textContent = `Aún no es ${day} de diciembre 🤭`;
+    body.innerHTML = '<div class="pending">¡Sin hacer trampa! Esta sorpresa se desbloquea hasta que llegue su día.<br><br>Ten paciencia… ♡</div>';
+    document.getElementById("backdrop").classList.remove("hidden");
+    return;
+  }
+
+  const gift = GIFTS[day];
+  if(gift){
+    title.textContent = gift.title;
+    if (gift.html) {
+      body.innerHTML = gift.html;
+      
+      // Si abrió el día 4, activamos la lógica del vinilo y su reproducción de audio
+      if (day === 4) {
+        setTimeout(() => {
+          const vinylPlayBtn = document.getElementById("vinylPlayBtn");
+          const vinylRecord = document.getElementById("vinylRecord");
+          const tonearm = document.getElementById("tonearm");
+          currentSongAudio = document.getElementById("song1Audio");
+
+          if (vinylPlayBtn && currentSongAudio) {
+            // Sincronizar texto del botón si ya está sonando
+            if (!currentSongAudio.paused) {
+              vinylPlayBtn.textContent = "⏸ Pausar";
+              vinylRecord.classList.add("playing");
+              tonearm.classList.add("playing");
+            }
+
+            vinylPlayBtn.addEventListener("click", () => {
+              if (currentSongAudio.paused) {
+                currentSongAudio.play().then(() => {
+                  vinylPlayBtn.textContent = "⏸ Pausar";
+                  vinylRecord.classList.add("playing");
+                  tonearm.classList.add("playing");
+                }).catch(e => console.log("Error al reproducir song1:", e));
+              } else {
+                currentSongAudio.pause();
+                vinylPlayBtn.textContent = "▶ Reproducir";
+                vinylRecord.classList.remove("playing");
+                tonearm.classList.remove("playing");
+              }
+            });
+          }
+        }, 50);
+      }
+    } else {
+      body.textContent = gift.text;
+    }
+  } else {
+    title.textContent = `La sorpresa del día ${day} ♡`;
+    body.innerHTML = '<div class="pending">Esta ventanita todavía está guardando su sorpresa.<br><br>Vuelve pronto… ♡</div>';
+  }
+
+  document.getElementById("backdrop").classList.remove("hidden");
+  opened.add(day);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...opened]));
+  render();
+}
+
+function closeModal(){
+  document.getElementById("backdrop").classList.add("hidden");
+  // Si estaba sonando la canción del día 4, la pausamos al cerrar el modal
+  if (currentSongAudio && !currentSongAudio.paused) {
+    currentSongAudio.pause();
+    const vinylPlayBtn = document.getElementById("vinylPlayBtn");
+    const vinylRecord = document.getElementById("vinylRecord");
+    const tonearm = document.getElementById("tonearm");
+    if (vinylPlayBtn) vinylPlayBtn.textContent = "▶ Reproducir";
+    if (vinylRecord) vinylRecord.classList.remove("playing");
+    if (tonearm) tonearm.classList.remove("playing");
+  }
+}
+
+// Control de la música de fondo general
+const bgMusic = document.getElementById("bgMusic");
+const musicToggle = document.getElementById("musicToggle");
+const musicText = document.getElementById("musicText");
+let isPlaying = false;
+
+musicToggle.addEventListener("click", () => {
+  if (isPlaying) {
+    bgMusic.pause();
+    musicText.textContent = "Reproducir música";
+    musicToggle.style.background = "rgba(217, 43, 53, 0.9)";
+  } else {
+    bgMusic.play().then(() => {
+      musicText.textContent = "Pausar música";
+      musicToggle.style.background = "#28a745";
+    }).catch(err => {
+      console.log("No se pudo reproducir automáticamente:", err);
+    });
+  }
+  isPlaying = !isPlaying;
+});
+
+document.getElementById("envelope").addEventListener("click",()=>{
+  document.getElementById("letter").classList.remove("hidden");
+  document.getElementById("hint").classList.add("hidden");
+  document.getElementById("envelope").classList.add("hidden");
+});
+
+document.getElementById("go").addEventListener("click",()=>{
+  opened.add(1);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...opened]));
+
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("calendar").classList.remove("hidden");
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+document.getElementById("close").addEventListener("click",closeModal);
+document.getElementById("backdrop").addEventListener("click",e=>{if(e.target.id==="backdrop")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+</script>
+</body>
+</html>
