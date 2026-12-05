@@ -58,8 +58,20 @@ h1{font-size:clamp(2.8rem,8vw,4.5rem);font-weight:800;color:var(--white);margin:
 .music-toggle:hover{ transform: scale(1.05); background: #bd2029; }
 
 .panel{background:var(--panel-bg);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,0.55)}
+.welcome{max-width:600px;margin:25px auto;padding:45px 25px;text-align:center;position:relative}
 
-.calendar{padding:10px 0 55px; margin-top: 10px;}
+.envelope-button{width:180px;height:135px;border:0;background:none;position:relative;cursor:pointer;margin:10px auto 15px;display:block;filter:drop-shadow(0 10px 15px rgba(0,0,0,0.45));transition:transform .2s}
+.envelope-button:hover{transform:translateY(-4px) scale(1.03)}
+.env-back{position:absolute;left:4px;right:4px;bottom:0;height:105px;background:#a81e28;border-radius:8px 8px 12px 12px}
+.env-left,.env-right{position:absolute;bottom:0;width:0;height:0;border-style:solid;z-index:1}
+.env-left{left:4px;border-width:105px 86px 0 0;border-color:#c42732 transparent transparent}
+.env-right{right:4px;border-width:105px 0 0 86px;border-color:#d92b35 transparent transparent}
+.env-flap{position:absolute;top:28px;left:4px;width:0;height:0;border-left:86px solid transparent;border-right:86px solid transparent;border-top:60px solid #7c151d;z-index:2}
+.seal{position:absolute;z-index:3;left:calc(50% - 18px);top:72px;width:36px;height:36px;border-radius:50%;background:#fff5f5;color:#b52933;display:grid;place-items:center;font-size:18px;font-weight:bold;box-shadow:0 3px 8px rgba(0,0,0,0.2)}
+
+.hint{font-size:.95rem;color:#e0b6c0;margin:15px 0 0}
+
+.calendar{padding:10px 0 55px}
 .progress{max-width:400px;margin:0 auto 28px}
 .progress-head{display:flex;justify-content:space-between;color:#e0b6c0;font-size:.82rem;margin-bottom:8px;font-weight:500}
 .track{height:7px;border-radius:20px;background:rgba(255,255,255,0.12);overflow:hidden}
@@ -368,7 +380,15 @@ footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
 </header>
 
 <main class="wrap">
- <section class="calendar panel" id="calendar">
+ <section class="welcome panel" id="welcome">
+  <button class="envelope-button" id="envelope" aria-label="Abrir calendario">
+   <span class="env-back"></span><span class="env-left"></span><span class="env-right"></span>
+   <span class="env-flap"></span><span class="seal">♡</span>
+  </button>
+  <p class="hint" id="hint">Toca el sobre para abrir tu calendario ♡</p>
+ </section>
+
+ <section class="calendar hidden" id="calendar">
   <div class="progress">
    <div class="progress-head"><span>Sorpresas descubiertas</span><span id="count">0 / 24</span></div>
    <div class="track"><div class="fill" id="fill"></div></div>
@@ -391,7 +411,7 @@ footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
 
 <script>
 const CALENDAR_YEAR = 2026;
-const STORAGE_KEY = "primer-diciembre-juntos-v11-opened";
+const STORAGE_KEY = "primer-diciembre-juntos-v12-opened";
 
 function makeHeartCard(label, color, isGold = false) {
   return `
@@ -407,7 +427,7 @@ function makeHeartCard(label, color, isGold = false) {
 const GIFTS = {
   1: {
     title: "¡Bienvenida a nuestro diciembre! ♡",
-    text: "¡Bienvenida a nuestro primer diciembre juntos! 🎄♡\n\nQuería empezar este mes regalándote algo diferente: un pequeño detalle para acompañarte durante estos 24 días.\n\nOjalá cada ventanita te saque una sonrisa. Y aunque algunas sorpresas sean pequeñitas, quiero que sepas que las preparé pensando en ti.\n\nTe amo\n\nCon cariño,\nSantiago ♡"
+    text: "¡Bienvenida a nuestro primer diciembre juntos! 🎄♡\n\nQuería empezar este mes regalándote algo diferente: un pequeño detalle para acompañarte durante estos 24 días.\n\nOjalá cada ventanita te saque una sonrisa. Y aunque algunas sorpresas sean pequeñitas, quiero que sepas que las preparé pensando en ti.\n\nEsto apenas comienza… 🤭\n\nCon cariño,\nSantiago ♡"
   },
   2: {
     title: "5 cosas que amo de ti ♡",
@@ -424,7 +444,7 @@ const GIFTS = {
     `
   },
   3: {
-    title: "Nuestra primer salida",
+    title: "Nuestro primer zoológico 🐒",
     html: `
       <p style="margin:0 0 12px;color:#e0b6c0;font-size:0.95rem;">¿Te acuerdas de este día? Fue la primera vez que nos agarramos de la mano…</p>
       <div style="margin: 14px auto; width: 100%; max-width: 240px; border-radius: 12px; overflow: hidden; border: 2px solid rgba(255,255,255,0.2); box-shadow: 0 8px 20px rgba(0,0,0,0.4); background: #000;">
@@ -725,12 +745,17 @@ musicToggle.addEventListener("click", () => {
   isPlaying = !isPlaying;
 });
 
+// Al tocar el sobre, oculta la sección del sobre y muestra el calendario directo
+document.getElementById("envelope").addEventListener("click", () => {
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("calendar").classList.remove("hidden");
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
 document.getElementById("close").addEventListener("click", closeModal);
 document.getElementById("backdrop").addEventListener("click", e => { if(e.target.id === "backdrop") closeModal(); });
 document.addEventListener("keydown", e => { if(e.key === "Escape") closeModal(); });
-
-// Inicializar el calendario directamente al cargar la página
-render();
 </script>
 </body>
 </html>
