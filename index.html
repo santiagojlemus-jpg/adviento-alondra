@@ -445,7 +445,7 @@ footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
 
 <script>
 const CALENDAR_YEAR = 2026;
-const STORAGE_KEY = "primer-diciembre-juntos-v14-opened";
+const STORAGE_KEY = "primer-diciembre-juntos-v15-opened";
 
 function makeHeartCard(label, color, isGold = false) {
   return `
@@ -461,7 +461,7 @@ function makeHeartCard(label, color, isGold = false) {
 const GIFTS = {
   1: {
     title: "¡Bienvenida a nuestro diciembre! ♡",
-    text: "¡Bienvenida a nuestro primer diciembre juntos! 🎄♡\n\nQuería empezar este mes regalándote algo diferente: un pequeño detalle para acompañarte durante estos 24 días.\n\nOjalá cada ventanita te saque una sonrisa. Y aunque algunas sorpresas sean pequeñitas, quiero que sepas que las preparé pensando en ti.\n\nTe amooo\n\nCon cariño,\nSantiago ♡"
+    text: "¡Bienvenida a nuestro primer diciembre juntos! 🎄♡\n\nQuería empezar este mes regalándote algo diferente: un pequeño detalle para acompañarte durante estos 24 días.\n\nOjalá cada ventanita te saque una sonrisa. Y aunque algunas sorpresas sean pequeñitas, quiero que sepas que las preparé pensando en ti.\n\nEsto apenas comienza… 🤭\n\nCon cariño,\nSantiago ♡"
   },
   2: {
     title: "5 cosas que amo de ti ♡",
@@ -478,7 +478,7 @@ const GIFTS = {
     `
   },
   3: {
-    title: "Nuestra primer salida",
+    title: "Nuestro primer zoológico 🐒",
     html: `
       <p style="margin:0 0 12px;color:#e0b6c0;font-size:0.95rem;">¿Te acuerdas de este día? Fue la primera vez que nos agarramos de la mano…</p>
       <div style="margin: 14px auto; width: 100%; max-width: 240px; border-radius: 12px; overflow: hidden; border: 2px solid rgba(255,255,255,0.2); box-shadow: 0 8px 20px rgba(0,0,0,0.4); background: #000;">
@@ -528,6 +528,19 @@ const GIFTS = {
           <span id="vhs-step" style="font-size:0.85rem; color:#e0b6c0; font-family:monospace;">1 / 6</span>
           <button id="vhs-next" class="vinyl-btn" style="font-size:0.8rem; padding:6px 14px;">Siguiente ▶</button>
         </div>
+      </div>
+    `
+  },
+  7: {
+    title: "Para cuando tengas un día difícil 🥺❤️",
+    html: `
+      <div style="text-align:left; background:rgba(255,255,255,0.05); padding:18px; border-radius:14px; border:1px solid rgba(255,255,255,0.12);">
+        <p style="margin:0 0 14px; color:#f3c68f; font-weight:700; font-size:0.95rem; text-align:center;">Para leer hoy o cuando más lo necesites ♡</p>
+        <p style="margin:0 0 12px; color:#f5eaee; font-size:0.95rem; line-height:1.7;">Recuerda que eres una de las personas más importantes de mi vida y que te amo con todo mi ser. 🥺❤️</p>
+        <p style="margin:0 0 12px; color:#f5eaee; font-size:0.95rem; line-height:1.7;">No importa qué tan difícil haya sido tu día o qué tan cansada te sientas, quiero que sepas que no estás sola. Conmigo no tienes que fingir que todo está bien. Puedes tener días malos, puedes llorar, puedes sentirte cansada y puedes tomarte tu tiempo.</p>
+        <p style="margin:0 0 12px; color:#f5eaee; font-size:0.95rem; line-height:1.7;">Ojalá pudiera hacer que todos tus días fueran bonitos, pero mientras eso no sea posible, quiero ser alguien con quien siempre puedas encontrar un poquito de tranquilidad.</p>
+        <p style="margin:0 0 12px; color:#f5eaee; font-size:0.95rem; line-height:1.7;">Estoy muy orgulloso de ti, de lo que eres y de todo lo que haces. Nunca olvides lo increíble que eres, incluso en esos días en los que tú misma no puedas verlo.</p>
+        <p style="margin:14px 0 0; color:#f3c68f; font-style:italic; font-size:0.95rem; text-align:center;">Te amo muchísimo, Alondra. Y no solamente en tus días bonitos, sino también en los difíciles. ❤️</p>
       </div>
     `
   },
@@ -766,9 +779,9 @@ function handleCardClick(day, unlocked){
               let gradeText = "";
               let gradeColor = "#f7df94";
               if (score === 3) {
-                gradeText = "¡3 de 3! ¡Wooow! Todas bieeen, te amooo♡";
+                gradeText = "¡3 de 3! ¡Perfecto! Me conoces a la perfección, mi amor 🥰♡";
               } else if (score === 2) {
-                gradeText = "¡2 de 3! Creo que tendremos que pasar más tiempo juntos para que me conozcas más 🤭♡";
+                gradeText = "¡2 de 3! Muy buen trabajo, ¡me conoces casi por completo! 😘";
               } else {
                 gradeText = `¡${score} de 3! Tendremos que pasar más tiempo juntos para que me conozcas más 🤭♡`;
               }
@@ -826,7 +839,7 @@ function handleCardClick(day, unlocked){
             },
             {
               isInput: true,
-              text: "¿Cuál es tu momento favorito de nosotros? Escríbelo aquí 🥺♡",
+              text: "¿Cuál ése es tu momento favorito de nosotros? Escríbelo aquí 🥺♡",
               counter: "00:06"
             }
           ];
