@@ -34,7 +34,7 @@ h1{font-size:clamp(2.8rem,8vw,4.5rem);font-weight:800;color:var(--white);margin:
 .tagline{font-size:1rem;color:#e0b6c0;max-width:500px;margin:0 auto;line-height:1.5}
 .header-sign{font-style:italic;color:#f3c68f;font-size:0.95rem;margin-top:6px}
 
-/* BOTÓN DE MÚSICA DE FONDO FLOTANTE */
+/* BOTÓN DE MÚSICA FLOTANTE */
 .music-toggle{
   position: fixed;
   bottom: 20px;
@@ -58,28 +58,8 @@ h1{font-size:clamp(2.8rem,8vw,4.5rem);font-weight:800;color:var(--white);margin:
 .music-toggle:hover{ transform: scale(1.05); background: #bd2029; }
 
 .panel{background:var(--panel-bg);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,0.55)}
-.welcome{max-width:600px;margin:25px auto;padding:35px 25px;text-align:center;position:relative}
 
-.envelope-button{width:180px;height:135px;border:0;background:none;position:relative;cursor:pointer;margin:15px auto 10px;display:block;filter:drop-shadow(0 10px 15px rgba(0,0,0,0.45));transition:transform .2s}
-.envelope-button:hover{transform:translateY(-4px) scale(1.02)}
-.env-back{position:absolute;left:4px;right:4px;bottom:0;height:105px;background:#a81e28;border-radius:8px 8px 12px 12px}
-.env-left,.env-right{position:absolute;bottom:0;width:0;height:0;border-style:solid;z-index:1}
-.env-left{left:4px;border-width:105px 86px 0 0;border-color:#c42732 transparent transparent}
-.env-right{right:4px;border-width:105px 0 0 86px;border-color:#d92b35 transparent transparent}
-.env-flap{position:absolute;top:28px;left:4px;width:0;height:0;border-left:86px solid transparent;border-right:86px solid transparent;border-top:60px solid #7c151d;z-index:2}
-.seal{position:absolute;z-index:3;left:calc(50% - 18px);top:72px;width:36px;height:36px;border-radius:50%;background:#fff5f5;color:#b52933;display:grid;place-items:center;font-size:18px;font-weight:bold;box-shadow:0 3px 8px rgba(0,0,0,0.2)}
-
-.hint{font-size:.92rem;color:#e0b6c0;margin:15px 0 0}
-.letter{max-width:520px;margin:20px auto 0;padding:26px;background:#fff;color:#2c1b21;border-radius:16px;text-align:left;line-height:1.75;box-shadow:0 12px 32px rgba(0,0,0,0.35)}
-.letter h2{text-align:center;color:#c42732;font-size:1.55rem;font-weight:700;margin:0 0 15px}
-.letter p{margin:0 0 12px}
-.sign{color:#c42732;font-weight:bold;font-style:italic}
-
-.btn{border:0;border-radius:99px;padding:13px 26px;cursor:pointer;font-weight:700;transition:.2s}
-.btn-main{background:var(--red);color:white;box-shadow:0 6px 18px rgba(217,43,53,0.45)}
-.btn-main:hover{background:#bd2029;transform:translateY(-2px)}
-
-.calendar{padding:10px 0 55px}
+.calendar{padding:10px 0 55px; margin-top: 10px;}
 .progress{max-width:400px;margin:0 auto 28px}
 .progress-head{display:flex;justify-content:space-between;color:#e0b6c0;font-size:.82rem;margin-bottom:8px;font-weight:500}
 .track{height:7px;border-radius:20px;background:rgba(255,255,255,0.12);overflow:hidden}
@@ -286,7 +266,6 @@ h1{font-size:clamp(2.8rem,8vw,4.5rem);font-weight:800;color:var(--white);margin:
   display: grid;
   place-items: center;
   position: relative;
-  /* Animación pausada por defecto */
   animation: spin 3s linear infinite;
   animation-play-state: paused;
 }
@@ -312,7 +291,6 @@ h1{font-size:clamp(2.8rem,8vw,4.5rem);font-weight:800;color:var(--white);margin:
   background: #111;
   border-radius: 50%;
 }
-/* Brazo del tornamesa */
 .tonearm {
   position: absolute;
   top: 10px;
@@ -330,7 +308,6 @@ h1{font-size:clamp(2.8rem,8vw,4.5rem);font-weight:800;color:var(--white);margin:
 .tonearm.playing {
   transform: rotate(-10deg);
 }
-
 .vinyl-btn {
   background: var(--red);
   color: white;
@@ -343,6 +320,32 @@ h1{font-size:clamp(2.8rem,8vw,4.5rem);font-weight:800;color:var(--white);margin:
   transition: background 0.2s, transform 0.1s;
 }
 .vinyl-btn:hover { background: #bd2029; transform: scale(1.05); }
+
+/* ESTILOS DEL QUIZ (DÍA 5) */
+.quiz-opt {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 7px 14px;
+  border-radius: 99px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.quiz-opt:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.25);
+}
+.quiz-opt.correct {
+  background: #28a745 !important;
+  border-color: #28a745 !important;
+  color: #ffffff !important;
+}
+.quiz-opt.wrong {
+  background: #d92b35 !important;
+  border-color: #d92b35 !important;
+  opacity: 0.75;
+}
 
 footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
 .hidden{display:none!important}
@@ -365,24 +368,7 @@ footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
 </header>
 
 <main class="wrap">
- <section class="welcome panel" id="welcome">
-  <button class="envelope-button" id="envelope" aria-label="Abrir carta">
-   <span class="env-back"></span><span class="env-left"></span><span class="env-right"></span>
-   <span class="env-flap"></span><span class="seal">♡</span>
-  </button>
-  <p class="hint" id="hint">Toca el sobre para abrir tu carta</p>
-  <div class="letter hidden" id="letter">
-   <h2>¡Comenzó diciembre! 🎄♡</h2>
-   <p>¡Llegó diciembre! Y eso significa que algo muy especial te espera adentro…</p>
-   <p>Preparé este pequeño calendario pensando en ti. Cada día encontrarás una sorpresita, un mensajito o algún detalle que espero que te haga sonreír.</p>
-   <p>No puedes abrirlos todos de una vez, tendrás que descubrirlos poquito a poquito. Hay algunas sorpresas que estoy guardando especialmente para ti. 🤭</p>
-   <p>Así que disfruta cada día, porque aunque sean pequeños detalles, todos tienen algo en común: están hechos con mucho cariño para ti.</p>
-   <p class="sign">Con cariño,<br>Santiago. ♡</p>
-   <div style="text-align:center;margin-top:18px"><button class="btn btn-main" id="go">Abrir mi diciembre ♡</button></div>
-  </div>
- </section>
-
- <section class="calendar hidden" id="calendar">
+ <section class="calendar panel" id="calendar">
   <div class="progress">
    <div class="progress-head"><span>Sorpresas descubiertas</span><span id="count">0 / 24</span></div>
    <div class="track"><div class="fill" id="fill"></div></div>
@@ -405,7 +391,7 @@ footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
 
 <script>
 const CALENDAR_YEAR = 2026;
-const STORAGE_KEY = "primer-diciembre-juntos-v10-opened";
+const STORAGE_KEY = "primer-diciembre-juntos-v11-opened";
 
 function makeHeartCard(label, color, isGold = false) {
   return `
@@ -438,7 +424,7 @@ const GIFTS = {
     `
   },
   3: {
-    title: "Nuestra primer salida ",
+    title: "Nuestra primer salida",
     html: `
       <p style="margin:0 0 12px;color:#e0b6c0;font-size:0.95rem;">¿Te acuerdas de este día? Fue la primera vez que nos agarramos de la mano…</p>
       <div style="margin: 14px auto; width: 100%; max-width: 240px; border-radius: 12px; overflow: hidden; border: 2px solid rgba(255,255,255,0.2); box-shadow: 0 8px 20px rgba(0,0,0,0.4); background: #000;">
@@ -466,9 +452,46 @@ const GIFTS = {
       <p style="margin:14px 0 0;color:#e0b6c0;font-size:0.88rem;font-style:italic;">Esta canción es sobre estar dispuesto a arriesgarlo todo por alguien especial. Y por ti, lo haría sin pensarlo. ♡</p>
     `
   },
+  5: {
+    title: "¿Cuánto me conoces? 🤔♡",
+    html: `
+      <p style="margin:0 0 16px;color:#e0b6c0;font-size:0.93rem;">Veamos qué tanto sabes sobre mí… ¡Responde estas 3 preguntas!</p>
+      <div id="quizContainer" style="text-align:left; display:flex; flex-direction:column; gap:14px;">
+        
+        <div class="quiz-q" style="background:rgba(255,255,255,0.06); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.1);">
+          <p style="margin:0 0 10px; font-weight:700; color:#f3c68f; font-size:0.92rem;">1. ¿Cuál es mi color favorito?</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="quiz-opt" data-q="1" data-correct="false">Rojo</button>
+            <button class="quiz-opt" data-q="1" data-correct="true">Azul</button>
+            <button class="quiz-opt" data-q="1" data-correct="false">Negro</button>
+          </div>
+        </div>
+
+        <div class="quiz-q" style="background:rgba(255,255,255,0.06); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.1);">
+          <p style="margin:0 0 10px; font-weight:700; color:#f3c68f; font-size:0.92rem;">2. ¿Cuál es mi grupo musical favorito?</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="quiz-opt" data-q="2" data-correct="false">Morat</button>
+            <button class="quiz-opt" data-q="2" data-correct="false">Coldplay</button>
+            <button class="quiz-opt" data-q="2" data-correct="true">Zoé</button>
+          </div>
+        </div>
+
+        <div class="quiz-q" style="background:rgba(255,255,255,0.06); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.1);">
+          <p style="margin:0 0 10px; font-weight:700; color:#f3c68f; font-size:0.92rem;">3. ¿Cuál es mi personaje favorito de Harry Potter?</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="quiz-opt" data-q="3" data-correct="true">Dobby</button>
+            <button class="quiz-opt" data-q="3" data-correct="false">Harry Potter</button>
+            <button class="quiz-opt" data-q="3" data-correct="false">Sirius Black</button>
+          </div>
+        </div>
+
+      </div>
+      <div id="quizResult" style="margin-top:16px; font-weight:700; color:#f7df94; font-size:0.95rem; min-height:24px;"></div>
+    `
+  },
   11: {
     title: "¡Nuestro primer mes juntos! ♡",
-    text: "¡Feliz primer mes, mi amor! 🥂✨\n\nHoy cumplimos nuestro primer mes juntos y no puedo estar más feliz de compartirlo contigo. Gracias por cada risa, cada momento y por hacer este diciembre tal especial.\n\n¡Por muchos meses más a tu lado! Te quiero muchísimo. ♡"
+    text: "¡Feliz primer mes, mi amor! 🥂✨\n\nHoy cumplimos nuestro primer mes juntos y no puedo estar más feliz de compartirlo contigo. Gracias por cada risa, cada momento y por hacer este diciembre tan especial.\n\n¡Por muchos meses más a tu lado! Te quiero muchísimo. ♡"
   },
   24: {
     title: "¡Feliz Nochebuena! 🎄✨",
@@ -561,7 +584,6 @@ function render(){
   document.getElementById("fill").style.width = `${Math.min(opened.size/24*100,100)}%`;
 }
 
-// Variable para controlar la canción del día 4 y pausarla si cierran el modal
 let currentSongAudio = null;
 
 function handleCardClick(day, unlocked){
@@ -582,7 +604,7 @@ function handleCardClick(day, unlocked){
     if (gift.html) {
       body.innerHTML = gift.html;
       
-      // Si abrió el día 4, activamos la lógica del vinilo y su reproducción de audio
+      // Lógica del Día 4 (Vinilo)
       if (day === 4) {
         setTimeout(() => {
           const vinylPlayBtn = document.getElementById("vinylPlayBtn");
@@ -591,7 +613,6 @@ function handleCardClick(day, unlocked){
           currentSongAudio = document.getElementById("song1Audio");
 
           if (vinylPlayBtn && currentSongAudio) {
-            // Sincronizar texto del botón si ya está sonando
             if (!currentSongAudio.paused) {
               vinylPlayBtn.textContent = "⏸ Pausar";
               vinylRecord.classList.add("playing");
@@ -604,7 +625,7 @@ function handleCardClick(day, unlocked){
                   vinylPlayBtn.textContent = "⏸ Pausar";
                   vinylRecord.classList.add("playing");
                   tonearm.classList.add("playing");
-                }).catch(e => console.log("Error al reproducir song1:", e));
+                }).catch(e => console.log("Error:", e));
               } else {
                 currentSongAudio.pause();
                 vinylPlayBtn.textContent = "▶ Reproducir";
@@ -615,6 +636,46 @@ function handleCardClick(day, unlocked){
           }
         }, 50);
       }
+
+      // Lógica del Día 5 (Quiz)
+      if (day === 5) {
+        setTimeout(() => {
+          const options = document.querySelectorAll(".quiz-opt");
+          const resultBox = document.getElementById("quizResult");
+          let answered = new Set();
+          let score = 0;
+
+          options.forEach(btn => {
+            btn.addEventListener("click", () => {
+              const qNum = btn.dataset.q;
+              if (answered.has(qNum)) return;
+              answered.add(qNum);
+
+              const isCorrect = btn.dataset.correct === "true";
+              if (isCorrect) {
+                btn.classList.add("correct");
+                score++;
+              } else {
+                btn.classList.add("wrong");
+                document.querySelector(`.quiz-opt[data-q="${qNum}"][data-correct="true"]`).classList.add("correct");
+              }
+
+              document.querySelectorAll(`.quiz-opt[data-q="${qNum}"]`).forEach(b => b.disabled = true);
+
+              if (answered.size === 3) {
+                if (score === 3) {
+                  resultBox.textContent = "¡3 de 3! ¡Me conoces a la perfección, mi amor! 🥰♡";
+                } else if (score === 2) {
+                  resultBox.textContent = "¡2 de 3! Casi perfecto, ¡me conoces muy bien! 😘";
+                } else {
+                  resultBox.textContent = `¡${score} de 3! Tendremos que pasar más tiempo juntos para que me conozcas mejor 🤭♡`;
+                }
+              }
+            });
+          });
+        }, 50);
+      }
+
     } else {
       body.textContent = gift.text;
     }
@@ -631,7 +692,6 @@ function handleCardClick(day, unlocked){
 
 function closeModal(){
   document.getElementById("backdrop").classList.add("hidden");
-  // Si estaba sonando la canción del día 4, la pausamos al cerrar el modal
   if (currentSongAudio && !currentSongAudio.paused) {
     currentSongAudio.pause();
     const vinylPlayBtn = document.getElementById("vinylPlayBtn");
@@ -659,31 +719,18 @@ musicToggle.addEventListener("click", () => {
       musicText.textContent = "Pausar música";
       musicToggle.style.background = "#28a745";
     }).catch(err => {
-      console.log("No se pudo reproducir automáticamente:", err);
+      console.log("No se pudo reproducir:", err);
     });
   }
   isPlaying = !isPlaying;
 });
 
-document.getElementById("envelope").addEventListener("click",()=>{
-  document.getElementById("letter").classList.remove("hidden");
-  document.getElementById("hint").classList.add("hidden");
-  document.getElementById("envelope").classList.add("hidden");
-});
+document.getElementById("close").addEventListener("click", closeModal);
+document.getElementById("backdrop").addEventListener("click", e => { if(e.target.id === "backdrop") closeModal(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeModal(); });
 
-document.getElementById("go").addEventListener("click",()=>{
-  opened.add(1);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify([...opened]));
-
-  document.getElementById("welcome").classList.add("hidden");
-  document.getElementById("calendar").classList.remove("hidden");
-  render();
-  window.scrollTo({top:0,behavior:"smooth"});
-});
-
-document.getElementById("close").addEventListener("click",closeModal);
-document.getElementById("backdrop").addEventListener("click",e=>{if(e.target.id==="backdrop")closeModal()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+// Inicializar el calendario directamente al cargar la página
+render();
 </script>
 </body>
 </html>
