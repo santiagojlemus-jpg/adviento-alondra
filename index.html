@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14070a">
 <title>Primer diciembre juntos ♡</title>
-<style>8
+<style>
 :root{
   --bg: #14070a;
   --panel-bg: rgba(28, 11, 16, 0.9);
@@ -363,6 +363,36 @@ h1{font-size:clamp(2.8rem,8vw,4.5rem);font-weight:800;color:var(--white);margin:
   opacity: 0.8;
 }
 
+/* ESTILOS DE VHS PARA EL DÍA 6 */
+.vhs-text {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #fdfbf7;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+  margin: 0;
+  animation: fadeInVHS 0.4s ease;
+}
+@keyframes fadeInVHS {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.vhs-input {
+  width: 100%;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 10px;
+  padding: 10px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  resize: none;
+  margin-top: 8px;
+}
+.vhs-input:focus {
+  outline: none;
+  border-color: var(--red);
+}
+
 footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
 .hidden{display:none!important}
 </style>
@@ -415,7 +445,7 @@ footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
 
 <script>
 const CALENDAR_YEAR = 2026;
-const STORAGE_KEY = "primer-diciembre-juntos-v13-opened";
+const STORAGE_KEY = "primer-diciembre-juntos-v14-opened";
 
 function makeHeartCard(label, color, isGold = false) {
   return `
@@ -431,7 +461,7 @@ function makeHeartCard(label, color, isGold = false) {
 const GIFTS = {
   1: {
     title: "¡Bienvenida a nuestro diciembre! ♡",
-    text: "¡Bienvenida a nuestro primer diciembre juntos! 🎄♡\n\nQuería empezar este mes regalándote algo diferente: un pequeño detalle para acompañarte durante estos 24 días.\n\nOjalá cada ventanita te saque una sonrisa. Y aunque algunas sorpresas sean pequeñitas, quiero que sepas que las preparé pensando en ti.\n\nTe amoo\n\nCon cariño,\nSantiago ♡"
+    text: "¡Bienvenida a nuestro primer diciembre juntos! 🎄♡\n\nQuería empezar este mes regalándote algo diferente: un pequeño detalle para acompañarte durante estos 24 días.\n\nOjalá cada ventanita te saque una sonrisa. Y aunque algunas sorpresas sean pequeñitas, quiero que sepas que las preparé pensando en ti.\n\nEsto apenas comienza… 🤭\n\nCon cariño,\nSantiago ♡"
   },
   2: {
     title: "5 cosas que amo de ti ♡",
@@ -448,7 +478,7 @@ const GIFTS = {
     `
   },
   3: {
-    title: "Nuestra primer salida",
+    title: "Nuestro primer zoológico 🐒",
     html: `
       <p style="margin:0 0 12px;color:#e0b6c0;font-size:0.95rem;">¿Te acuerdas de este día? Fue la primera vez que nos agarramos de la mano…</p>
       <div style="margin: 14px auto; width: 100%; max-width: 240px; border-radius: 12px; overflow: hidden; border: 2px solid rgba(255,255,255,0.2); box-shadow: 0 8px 20px rgba(0,0,0,0.4); background: #000;">
@@ -479,6 +509,27 @@ const GIFTS = {
   5: {
     title: "¿Cuánto me conoces? 🤔♡",
     html: `<div id="quiz-box"></div>`
+  },
+  6: {
+    title: "Mis momentos favoritos contigo 🥺📼",
+    html: `
+      <div id="vhs-container" style="text-align:center;">
+        <div id="vhs-screen" style="background:#0a0305; border:2px solid rgba(255,255,255,0.2); border-radius:14px; padding:20px; min-height:220px; display:flex; flex-direction:column; justify-content:center; align-items:center; position:relative; overflow:hidden; box-shadow:inset 0 0 20px rgba(0,0,0,0.8);">
+          <div style="position:absolute; inset:0; background:linear-gradient(rgba(18,16,16,0) 50%, rgba(0,0,0,0.25) 50%); background-size:100% 4px; pointer-events:none; opacity:0.6;"></div>
+          
+          <div style="position:absolute; top:12px; left:16px; font-family:monospace; font-size:0.75rem; color:#7ee787; letter-spacing:0.15em;">▶ PLAY [SP]</div>
+          <div style="position:absolute; top:12px; right:16px; font-family:monospace; font-size:0.75rem; color:#ff7b72; letter-spacing:0.1em;" id="vhs-counter">00:01</div>
+
+          <div id="vhs-content" style="position:relative; z-index:2; width:100%; padding:10px;"></div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+          <button id="vhs-prev" class="vinyl-btn" style="background:rgba(255,255,255,0.15); font-size:0.8rem; padding:6px 14px;">◀ Anterior</button>
+          <span id="vhs-step" style="font-size:0.85rem; color:#e0b6c0; font-family:monospace;">1 / 6</span>
+          <button id="vhs-next" class="vinyl-btn" style="font-size:0.8rem; padding:6px 14px;">Siguiente ▶</button>
+        </div>
+      </div>
+    `
   },
   11: {
     title: "¡Nuestro primer mes juntos! ♡",
@@ -628,7 +679,7 @@ function handleCardClick(day, unlocked){
         }, 50);
       }
 
-      // Lógica del Día 5 (Quiz de una pregunta a la vez con resumen final)
+      // Lógica del Día 5 (Quiz)
       if (day === 5) {
         setTimeout(() => {
           const quizBox = document.getElementById("quiz-box");
@@ -681,7 +732,6 @@ function handleCardClick(day, unlocked){
                 btn.style.textAlign = "center";
 
                 btn.addEventListener("click", () => {
-                  // Deshabilitar todas las opciones de esta pregunta
                   document.querySelectorAll(".quiz-opt").forEach(b => b.disabled = true);
 
                   if (opt.correct) {
@@ -689,7 +739,6 @@ function handleCardClick(day, unlocked){
                     score++;
                   } else {
                     btn.classList.add("wrong");
-                    // Mostrar cuál era la correcta
                     Array.from(optContainer.children).forEach(child => {
                       const matchedOpt = qData.options.find(o => o.text === child.textContent);
                       if (matchedOpt && matchedOpt.correct) {
@@ -704,7 +753,6 @@ function handleCardClick(day, unlocked){
                     correct: opt.correct
                   });
 
-                  // Esperar 1.2 segundos y pasar a la siguiente pregunta o resumen
                   setTimeout(() => {
                     currentQuestion++;
                     showQuestion();
@@ -715,13 +763,12 @@ function handleCardClick(day, unlocked){
               });
 
             } else {
-              // Pantalla de Resumen Final y Calificación
               let gradeText = "";
               let gradeColor = "#f7df94";
               if (score === 3) {
-                gradeText = "¡3 de 3! ¡Wooow! ¡Todas bieeen! Te amooo🥺♡";
+                gradeText = "¡3 de 3! ¡Perfecto! Me conoces a la perfección, mi amor 🥰♡";
               } else if (score === 2) {
-                gradeText = "Tendremos que pasar más tiempo juntos para que me conozcas más 🤭♡";
+                gradeText = "¡2 de 3! Muy buen trabajo, ¡me conoces casi por completo! 😘";
               } else {
                 gradeText = `¡${score} de 3! Tendremos que pasar más tiempo juntos para que me conozcas más 🤭♡`;
               }
@@ -750,6 +797,90 @@ function handleCardClick(day, unlocked){
           }
 
           showQuestion();
+        }, 50);
+      }
+
+      // Lógica del Día 6 (Momentos VHS)
+      if (day === 6) {
+        setTimeout(() => {
+          const moments = [
+            {
+              text: "1. Un día que estábamos sentados juntos en clase, y me di cuenta de lo mucho que me gustabas, así que decidí que tenía que decírtelo. 💘",
+              counter: "00:01"
+            },
+            {
+              text: "2. Cuando me diste tu liga. ❤️‍🩹",
+              counter: "00:02"
+            },
+            {
+              text: "3. La primera vez que nos agarramos de la mano. ❤️‍🔥",
+              counter: "00:03"
+            },
+            {
+              text: "4. Cuando nos hicimos novios y después de eso nos abrazamos. 💝",
+              counter: "00:04"
+            },
+            {
+              text: "5. Siempre que estamos juntos, hablando de cualquier tontería, o simplemente estando callados, pero juntos. 🫶🏼",
+              counter: "00:05"
+            },
+            {
+              isInput: true,
+              text: "¿Cuál es tu momento favorito de nosotros? Escríbelo aquí 🥺♡",
+              counter: "00:06"
+            }
+          ];
+
+          let currentIndex = 0;
+          const contentDiv = document.getElementById("vhs-content");
+          const counterDiv = document.getElementById("vhs-counter");
+          const stepDiv = document.getElementById("vhs-step");
+          const prevBtn = document.getElementById("vhs-prev");
+          const nextBtn = document.getElementById("vhs-next");
+
+          function updateVHS() {
+            const current = moments[currentIndex];
+            counterDiv.textContent = current.counter;
+            stepDiv.textContent = `${currentIndex + 1} / ${moments.length}`;
+
+            prevBtn.style.visibility = currentIndex === 0 ? "hidden" : "visible";
+            nextBtn.textContent = currentIndex === moments.length - 1 ? "Finalizar ♡" : "Siguiente ▶";
+
+            if (current.isInput) {
+              const savedMemory = localStorage.getItem("vhs-user-memory") || "";
+              contentDiv.innerHTML = `
+                <p class="vhs-text" style="color:#f3c68f; font-weight:700; margin-bottom:6px;">${current.text}</p>
+                <textarea id="userMemoryInput" class="vhs-input" rows="3" placeholder="Escribe aquí tu recuerdo favorito...">${savedMemory}</textarea>
+              `;
+              const textarea = document.getElementById("userMemoryInput");
+              textarea.addEventListener("input", (e) => {
+                localStorage.setItem("vhs-user-memory", e.target.value);
+              });
+            } else {
+              contentDiv.innerHTML = `<p class="vhs-text">${current.text}</p>`;
+            }
+          }
+
+          prevBtn.addEventListener("click", () => {
+            if (currentIndex > 0) {
+              currentIndex--;
+              updateVHS();
+            }
+          });
+
+          nextBtn.addEventListener("click", () => {
+            if (currentIndex < moments.length - 1) {
+              currentIndex++;
+              updateVHS();
+            } else {
+              nextBtn.textContent = "¡Guardado! ♡";
+              setTimeout(() => {
+                closeModal();
+              }, 600);
+            }
+          });
+
+          updateVHS();
         }, 50);
       }
 
@@ -802,7 +933,7 @@ musicToggle.addEventListener("click", () => {
   isPlaying = !isPlaying;
 });
 
-// Al tocar el sobre, oculta el sobre y muestra el calendario
+// Al tocar el sobre, oculta el sobre y muestra el calendario directo
 document.getElementById("envelope").addEventListener("click", () => {
   document.getElementById("welcome").classList.add("hidden");
   document.getElementById("calendar").classList.remove("hidden");
