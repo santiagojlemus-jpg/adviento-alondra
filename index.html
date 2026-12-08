@@ -208,7 +208,7 @@ h1{font-size:clamp(2.8rem,8vw,4.5rem);font-weight:800;color:var(--white);margin:
 .modal-body{text-align:center;line-height:1.8;white-space:pre-line;color:#f5eaee;font-size:0.98rem}
 .pending{padding:24px;background:rgba(255,255,255,0.06);border:1px dashed rgba(255,255,255,0.25);border-radius:14px;color:#e0b6c0}
 
-/* ESTILOS DE CORAZONES PARA EL DÍA 2 */
+/* ESTILOS DE CORAZONES PARA DÍAS 2 Y 8 */
 .hearts-wrap{
   display:flex;
   flex-wrap:wrap;
@@ -445,7 +445,7 @@ footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
 
 <script>
 const CALENDAR_YEAR = 2026;
-const STORAGE_KEY = "primer-diciembre-juntos-v15-opened";
+const STORAGE_KEY = "primer-diciembre-juntos-v17-opened";
 
 function makeHeartCard(label, color, isGold = false) {
   return `
@@ -461,7 +461,7 @@ function makeHeartCard(label, color, isGold = false) {
 const GIFTS = {
   1: {
     title: "¡Bienvenida a nuestro diciembre! ♡",
-    text: "¡Bienvenida a nuestro primer diciembre juntos! 🎄♡\n\nQuería empezar este mes regalándote algo diferente: un pequeño detalle para acompañarte durante estos 24 días.\n\nOjalá cada ventanita te saque una sonrisa. Y aunque algunas sorpresas sean pequeñitas, quiero que sepas que las preparé pensando en ti.\n\nTe amoo\n\nCon cariño,\nSantiago ♡"
+    text: "¡Bienvenida a nuestro primer diciembre juntos! 🎄♡\n\nQuería empezar este mes regalándote algo diferente: un pequeño detalle para acompañarte durante estos 24 días.\n\nOjalá cada ventanita te saque una sonrisa. Y aunque algunas sorpresas sean pequeñitas, quiero que sepas que las preparé pensando en ti.\n\nTe amooo\n\nCon cariño,\nSantiago ♡"
   },
   2: {
     title: "5 cosas que amo de ti ♡",
@@ -478,7 +478,7 @@ const GIFTS = {
     `
   },
   3: {
-    title: "Nuestra primer salida",
+    title: "Nuestra primer salida juntos",
     html: `
       <p style="margin:0 0 12px;color:#e0b6c0;font-size:0.95rem;">¿Te acuerdas de este día? Fue la primera vez que nos agarramos de la mano…</p>
       <div style="margin: 14px auto; width: 100%; max-width: 240px; border-radius: 12px; overflow: hidden; border: 2px solid rgba(255,255,255,0.2); box-shadow: 0 8px 20px rgba(0,0,0,0.4); background: #000;">
@@ -544,9 +544,23 @@ const GIFTS = {
       </div>
     `
   },
+  8: {
+    title: "5 cosas que admiro de ti ♡",
+    html: `
+      <p style="margin:0 0 16px;color:#e0b6c0;font-size:0.93rem;">Además de todo lo que te amo, hay muchas cosas de ti que me inspiran y me llenan de orgullo:</p>
+      <div class="hearts-wrap">
+        ${makeHeartCard("Tu responsabilidad", "#d92b35")}
+        ${makeHeartCard("Tu habilidad para el deporte", "#9e1c26")}
+        ${makeHeartCard("Cómo te preocupas por los demás", "#d92b35")}
+        ${makeHeartCard("Tu inteligencia", "#9e1c26")}
+        ${makeHeartCard("Que siempre estás para mí", "#e8b948", true)}
+      </div>
+      <p style="margin:18px 0 0;color:#f3c68f;font-style:italic;font-size:0.9rem;">Admirarte es una de mis cosas favoritas. ♡</p>
+    `
+  },
   11: {
     title: "¡Nuestro primer mes juntos! ♡",
-    text: "¡Feliz primer mes, mi amor! 🥂✨\n\nHoy cumplimos nuestro primer mes juntos y no puedo estar más feliz de compartirlo contigo. Gracias por cada risa, cada momento y por hacer este diciembre tan especial.\n\n¡Por muchos meses más a tu lado! Te quiero muchísimo. ♡"
+    text: "¡Feliz primer mes! 🥂✨\n\nHoy cumplimos nuestro primer mes juntos y no puedo estar más feliz de compartirlo contigo. Gracias por cada risa, cada momento y por hacer este diciembre tan especial.\n\n¡Por muchos meses más a tu lado! Te quiero muchísimo. ♡"
   },
   24: {
     title: "¡Feliz Nochebuena! 🎄✨",
@@ -779,9 +793,9 @@ function handleCardClick(day, unlocked){
               let gradeText = "";
               let gradeColor = "#f7df94";
               if (score === 3) {
-                gradeText = "¡3 de 3! ¡Woow! ¡Todas bieeen! Te amooo♡";
+                gradeText = "¡3 de 3! ¡Wooow! Todas bieeen. Te amooo♡";
               } else if (score === 2) {
-                gradeText = "¡2 de 3! Tendremos que pasar más tiempo juntos para que me conozcas más 🤭♡`";
+                gradeText = "¡2 de 3! Tendremos que pasar más tiempo juntos para que me conozcas más 🤭♡";
               } else {
                 gradeText = `¡${score} de 3! Tendremos que pasar más tiempo juntos para que me conozcas más 🤭♡`;
               }
@@ -839,7 +853,7 @@ function handleCardClick(day, unlocked){
             },
             {
               isInput: true,
-              text: "¿Cuál ése es tu momento favorito de nosotros? Escríbelo aquí 🥺♡",
+              text: "¿Cuál es tu momento favorito de nosotros? Escríbelo aquí 🥺♡",
               counter: "00:06"
             }
           ];
