@@ -205,6 +205,7 @@ h1{font-size:clamp(2.8rem,8vw,4.5rem);font-weight:800;color:var(--white);margin:
 
 .modal-date{text-align:center;color:#f3c68f;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px;font-weight:700}
 .modal h2{text-align:center;color:var(--white);font-weight:700;font-size:1.65rem;margin:0 0 18px}
+.modal h2:empty{display:none}
 .modal-body{text-align:center;line-height:1.8;white-space:pre-line;color:#f5eaee;font-size:0.98rem}
 .pending{padding:24px;background:rgba(255,255,255,0.06);border:1px dashed rgba(255,255,255,0.25);border-radius:14px;color:#e0b6c0}
 
@@ -445,7 +446,7 @@ footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
 
 <script>
 const CALENDAR_YEAR = 2026;
-const STORAGE_KEY = "primer-diciembre-juntos-v17-opened";
+const STORAGE_KEY = "primer-diciembre-juntos-v18-opened";
 
 function makeHeartCard(label, color, isGold = false) {
   return `
@@ -461,7 +462,7 @@ function makeHeartCard(label, color, isGold = false) {
 const GIFTS = {
   1: {
     title: "¡Bienvenida a nuestro diciembre! ♡",
-    text: "¡Bienvenida a nuestro primer diciembre juntos! 🎄♡\n\nQuería empezar este mes regalándote algo diferente: un pequeño detalle para acompañarte durante estos 24 días.\n\nOjalá cada ventanita te saque una sonrisa. Y aunque algunas sorpresas sean pequeñitas, quiero que sepas que las preparé pensando en ti.\n\nTe amooo\n\nCon cariño,\nSantiago ♡"
+    text: "¡Bienvenida a nuestro primer diciembre juntos! 🎄♡\n\nQuería empezar este mes regalándote algo diferente: un pequeño detalle para acompañarte durante estos 24 días.\n\nOjalá cada ventanita te saque una sonrisa. Y aunque algunas sorpresas sean pequeñitas, quiero que sepas que las preparé pensando en ti.\n\nTe amoooo\n\nCon cariño,\nSantiago ♡"
   },
   2: {
     title: "5 cosas que amo de ti ♡",
@@ -558,9 +559,13 @@ const GIFTS = {
       <p style="margin:18px 0 0;color:#f3c68f;font-style:italic;font-size:0.9rem;">Admirarte es una de mis cosas favoritas. ♡</p>
     `
   },
+  9: {
+    title: "",
+    text: "Hoy quiero tomar este espacio para agradecerte por todo. Gracias por siempre estar para mí, en mis buenos y en mis malos momentos. Gracias por escucharme cuando necesito desahogarme aunque siempre sean las mismas tonterías. Gracias por haberme dado la oportunidad de ser tu novio, cada día me esfuerzo demasiado para ser la mejor versión de mí mismo y ser un buen novio para ti🫶🏼. Gracias por hacer que mis días tengan un color diferente, eres la razón de mis alegrías. Alondra, te amo con todo mi corazón, gracias por el simple hecho de ser tú misma💘."
+  },
   11: {
     title: "¡Nuestro primer mes juntos! ♡",
-    text: "¡Feliz primer mes! 🥂✨\n\nHoy cumplimos nuestro primer mes juntos y no puedo estar más feliz de compartirlo contigo. Gracias por cada risa, cada momento y por hacer este diciembre tan especial.\n\n¡Por muchos meses más a tu lado! Te quiero muchísimo. ♡"
+    text: "¡Feliz primer mes, mi amor! 🥂✨\n\nHoy cumplimos nuestro primer mes juntos y no puedo estar más feliz de compartirlo contigo. Gracias por cada risa, cada momento y por hacer este diciembre tan especial.\n\n¡Por muchos meses más a tu lado! Te quiero muchísimo. ♡"
   },
   24: {
     title: "¡Feliz Nochebuena! 🎄✨",
@@ -793,7 +798,7 @@ function handleCardClick(day, unlocked){
               let gradeText = "";
               let gradeColor = "#f7df94";
               if (score === 3) {
-                gradeText = "¡3 de 3! ¡Wooow! Todas bieeen. Te amooo♡";
+                gradeText = "¡3 de 3! ¡Wooow! Todas bieeen Te amooo♡";
               } else if (score === 2) {
                 gradeText = "¡2 de 3! Tendremos que pasar más tiempo juntos para que me conozcas más 🤭♡";
               } else {
