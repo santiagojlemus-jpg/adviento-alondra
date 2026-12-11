@@ -1,2237 +1,1255 @@
 
-
 <!DOCTYPE html>
-
 <html lang="es">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <meta name="theme-color" content="#14070a">
-
 <title>Primer diciembre juntos ♡</title>
 
 <style>
-
 :root{
-
   --bg:#14070a;
-
   --panel-bg:rgba(28,11,16,0.9);
-
   --red:#d92b35;
-
   --dark-red:#821720;
-
   --white:#ffffff;
-
   --card-white:#fdfbf7;
-
   --gold-grad:linear-gradient(135deg,#f7df94 0%,#dfa62e 100%);
-
   --line:rgba(255,255,255,0.14);
-
 }
-
 *{box-sizing:border-box}
-
 body{
-
   margin:0;
-
   min-height:100vh;
-
   color:var(--white);
-
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-
   background:radial-gradient(circle at 50% 10%,#33101a 0%,var(--bg) 75%);
-
   background-attachment:fixed;
-
 }
-
 button{font:inherit}
-
 .wrap{width:min(960px,calc(100% - 28px));margin:auto}
-
 header{text-align:center;padding:32px 0 18px}
-
 .eyebrow{font:.78rem Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#f0a8b8;margin-bottom:8px}
-
 h1{font-size:clamp(2.8rem,8vw,4.5rem);font-weight:800;color:var(--white);margin:0 0 8px;letter-spacing:-0.03em}
-
 .tagline{font-size:1rem;color:#e0b6c0;max-width:500px;margin:0 auto;line-height:1.5}
-
 .header-sign{font-style:italic;color:#f3c68f;font-size:.95rem;margin-top:6px}
 
 /* BOTÓN DE MÚSICA */
-
 .music-toggle{
-
   position:fixed;
-
   bottom:20px;
-
   right:20px;
-
   background:rgba(217,43,53,.9);
-
   color:white;
-
   border:1px solid rgba(255,255,255,.3);
-
   padding:10px 16px;
-
   border-radius:99px;
-
   cursor:pointer;
-
   font-size:.85rem;
-
   font-weight:700;
-
   z-index:99;
-
   box-shadow:0 5px 20px rgba(0,0,0,.5);
-
   display:flex;
-
   align-items:center;
-
   gap:8px;
-
   backdrop-filter:blur(5px);
-
   transition:transform .2s,background .2s;
-
 }
-
 .music-toggle:hover{transform:scale(1.05);background:#bd2029}
 
 .panel{
-
   background:var(--panel-bg);
-
   backdrop-filter:blur(10px);
-
   border:1px solid var(--line);
-
   border-radius:24px;
-
   box-shadow:0 20px 50px rgba(0,0,0,.55);
-
 }
-
 .welcome{
-
   max-width:600px;
-
   margin:25px auto;
-
   padding:45px 25px;
-
   text-align:center;
-
   position:relative;
-
 }
-
 .envelope-button{
-
   width:180px;
-
   height:135px;
-
   border:0;
-
   background:none;
-
   position:relative;
-
   cursor:pointer;
-
   margin:10px auto 15px;
-
   display:block;
-
   filter:drop-shadow(0 10px 15px rgba(0,0,0,.45));
-
   transition:transform .2s;
-
 }
-
 .envelope-button:hover{transform:translateY(-4px) scale(1.03)}
-
 .env-back{position:absolute;left:4px;right:4px;bottom:0;height:105px;background:#a81e28;border-radius:8px 8px 12px 12px}
-
 .env-left,.env-right{position:absolute;bottom:0;width:0;height:0;border-style:solid;z-index:1}
-
 .env-left{left:4px;border-width:105px 86px 0 0;border-color:#c42732 transparent transparent}
-
 .env-right{right:4px;border-width:105px 0 0 86px;border-color:#d92b35 transparent transparent}
-
 .env-flap{position:absolute;top:28px;left:4px;width:0;height:0;border-left:86px solid transparent;border-right:86px solid transparent;border-top:60px solid #7c151d;z-index:2}
-
 .seal{
-
   position:absolute;
-
   z-index:3;
-
   left:calc(50% - 18px);
-
   top:72px;
-
   width:36px;
-
   height:36px;
-
   border-radius:50%;
-
   background:#fff5f5;
-
   color:#b52933;
-
   display:grid;
-
   place-items:center;
-
   font-size:18px;
-
   font-weight:bold;
-
   box-shadow:0 3px 8px rgba(0,0,0,.2);
-
 }
-
 .hint{font-size:.95rem;color:#e0b6c0;margin:15px 0 0}
-
 .calendar{padding:10px 0 55px}
-
 .progress{max-width:400px;margin:0 auto 28px}
-
 .progress-head{display:flex;justify-content:space-between;color:#e0b6c0;font-size:.82rem;margin-bottom:8px;font-weight:500}
-
 .track{height:7px;border-radius:20px;background:rgba(255,255,255,.12);overflow:hidden}
-
 .fill{height:100%;width:0;background:linear-gradient(90deg,#d92b35,#f7df94);border-radius:20px;transition:width .35s ease}
 
 /* COLLAGE */
-
 .grid{
-
   display:grid;
-
   grid-template-columns:repeat(4,minmax(0,1fr));
-
   grid-auto-rows:105px;
-
   grid-auto-flow:dense;
-
   gap:12px;
-
   max-width:860px;
-
   margin:auto;
-
 }
-
 @media(min-width:700px){
-
   .grid{
-
     grid-template-columns:repeat(6,minmax(0,1fr));
-
     grid-auto-rows:115px;
-
     gap:14px;
-
   }
-
 }
-
 .day{
-
   border:0;
-
   border-radius:16px;
-
   position:relative;
-
   cursor:pointer;
-
   transition:transform .2s ease,box-shadow .2s ease;
-
   padding:14px 16px;
-
   overflow:hidden;
-
   display:flex;
-
   flex-direction:column;
-
   justify-content:flex-end;
-
   align-items:flex-start;
-
   box-shadow:0 8px 20px rgba(0,0,0,.35);
-
 }
-
 .day:hover{
-
   transform:translateY(-4px) scale(1.015);
-
   box-shadow:0 14px 28px rgba(0,0,0,.5);
-
   z-index:3;
-
 }
-
 .span-1x1{grid-column:span 1;grid-row:span 1}
-
 .span-2x1{grid-column:span 2;grid-row:span 1}
-
 .span-1x2{grid-column:span 1;grid-row:span 2}
-
 .span-2x2{grid-column:span 2;grid-row:span 2}
-
 .day.theme-red{background:var(--red);color:var(--white)}
-
 .day.theme-dark-red{background:var(--dark-red);color:var(--white)}
-
 .day.theme-white{background:var(--card-white);color:#821720}
-
 .day .number{font-size:2.3rem;font-weight:800;line-height:.95;z-index:2;letter-spacing:-.03em}
-
 .span-2x1 .number,.span-1x2 .number{font-size:2.7rem}
-
 .day .status-dot{
-
   position:absolute;
-
   top:12px;
-
   right:14px;
-
   font-size:1rem;
-
   font-weight:bold;
-
   background:rgba(0,0,0,.2);
-
   width:26px;
-
   height:26px;
-
   border-radius:50%;
-
   display:grid;
-
   place-items:center;
-
   z-index:3;
-
 }
-
 .day.gift-box{
-
   background:var(--gold-grad);
-
   color:#422902;
-
   box-shadow:0 12px 30px rgba(223,166,46,.38);
-
 }
-
 .day.gift-box::before{
-
   content:"";
-
   position:absolute;
-
   top:0;
-
   bottom:0;
-
   left:50%;
-
   transform:translateX(-50%);
-
   width:24px;
-
   background:rgba(255,255,255,.55);
-
   z-index:1;
-
 }
-
 .day.gift-box::after{
-
   content:"";
-
   position:absolute;
-
   left:0;
-
   right:0;
-
   top:50%;
-
   transform:translateY(-50%);
-
   height:24px;
-
   background:rgba(255,255,255,.55);
-
   z-index:1;
-
 }
-
 .gift-bow{
-
   position:absolute;
-
   top:50%;
-
   left:50%;
-
   transform:translate(-50%,-50%);
-
   font-size:2.4rem;
-
   z-index:2;
-
   filter:drop-shadow(0 2px 6px rgba(0,0,0,.2));
-
   pointer-events:none;
-
 }
-
 .gift-tag{
-
   position:absolute;
-
   top:12px;
-
   left:12px;
-
   background:#fff;
-
   color:#821720;
-
   font-size:.68rem;
-
   font-weight:800;
-
   letter-spacing:.06em;
-
   text-transform:uppercase;
-
   padding:4px 10px;
-
   border-radius:99px;
-
   z-index:3;
-
   box-shadow:0 3px 8px rgba(0,0,0,.15);
-
 }
-
 .day.gift-box .number{font-size:3.8rem;color:#3d2400;text-shadow:0 2px 10px rgba(255,255,255,.6)}
-
 .day.gift-11 .number{font-size:4.3rem}
-
 .day.today{outline:3px solid #fff;outline-offset:2px}
-
 .note{text-align:center;color:#cfa8b2;font-size:.86rem;line-height:1.5;max-width:520px;margin:26px auto 0}
 
 .backdrop{
-
   position:fixed;
-
   inset:0;
-
   background:rgba(10,3,6,.82);
-
   backdrop-filter:blur(6px);
-
   z-index:10;
-
   display:grid;
-
   place-items:center;
-
   padding:18px;
-
 }
-
 .modal{
-
   width:min(100%,540px);
-
   max-height:88vh;
-
   overflow:auto;
-
   padding:30px 24px;
-
   position:relative;
-
   background:#210d14;
-
   border:1px solid rgba(255,255,255,.18);
-
   color:var(--white);
-
 }
-
 .close{
-
   position:absolute;
-
   right:15px;
-
   top:15px;
-
   border:0;
-
   border-radius:50%;
-
   width:34px;
-
   height:34px;
-
   background:rgba(255,255,255,.12);
-
   color:var(--white);
-
   cursor:pointer;
-
   font-size:1.2rem;
-
   display:grid;
-
   place-items:center;
-
   transition:background .2s;
-
   z-index:5;
-
 }
-
 .close:hover{background:rgba(255,255,255,.25)}
-
 .modal-date{text-align:center;color:#f3c68f;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px;font-weight:700}
-
 .modal h2{text-align:center;color:var(--white);font-weight:700;font-size:1.65rem;margin:0 0 18px}
-
 .modal h2:empty{display:none}
-
 .modal-body{text-align:center;line-height:1.8;white-space:pre-line;color:#f5eaee;font-size:.98rem}
-
 .pending{padding:24px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.25);border-radius:14px;color:#e0b6c0}
 
 /* CORAZONES */
-
 .hearts-wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:10px}
-
 .heart-card{
-
   position:relative;
-
   width:142px;
-
   height:130px;
-
   display:flex;
-
   align-items:center;
-
   justify-content:center;
-
   text-align:center;
-
   transition:transform .25s ease;
-
 }
-
 .heart-card:hover{transform:scale(1.07)}
-
 .heart-card svg{
-
   position:absolute;
-
   inset:0;
-
   width:100%;
-
   height:100%;
-
   filter:drop-shadow(0 8px 16px rgba(217,43,53,.4));
-
 }
-
 .heart-card span{
-
   position:relative;
-
   z-index:2;
-
   color:#fff;
-
   font-weight:700;
-
   font-size:.82rem;
-
   line-height:1.25;
-
   padding:0 22px 12px;
-
   text-shadow:0 1px 4px rgba(0,0,0,.35);
-
 }
-
 .heart-card.gold svg{filter:drop-shadow(0 8px 16px rgba(223,166,46,.4))}
-
 .heart-card.gold span{color:#3d2400;text-shadow:0 1px 2px rgba(255,255,255,.5)}
 
 /* VINILO DÍA 4 */
-
 .vinyl-container{display:flex;flex-direction:column;align-items:center;gap:15px;margin:10px auto}
-
 .turntable{
-
   position:relative;
-
   width:180px;
-
   height:180px;
-
   background:#111;
-
   border-radius:50%;
-
   box-shadow:0 10px 25px rgba(0,0,0,.6),inset 0 0 15px rgba(255,255,255,.1);
-
   display:grid;
-
   place-items:center;
-
   border:4px solid #2a111a;
-
 }
-
 .vinyl-record{
-
   width:160px;
-
   height:160px;
-
   background:radial-gradient(circle,#d92b35 0%,#d92b35 22%,#111 23%,#111 32%,#222 33%,#111 48%,#111 50%,#1a1a1a 75%,#000 100%);
-
   border-radius:50%;
-
   box-shadow:0 0 10px rgba(0,0,0,.5);
-
   display:grid;
-
   place-items:center;
-
   position:relative;
-
   animation:spin 3s linear infinite;
-
   animation-play-state:paused;
-
 }
-
 .vinyl-record.playing{animation-play-state:running}
-
 @keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
-
 .vinyl-label{width:55px;height:55px;background:#f7df94;border-radius:50%;border:2px dashed #821720;display:grid;place-items:center}
-
 .vinyl-center-hole{width:12px;height:12px;background:#111;border-radius:50%}
-
 .tonearm{
-
   position:absolute;
-
   top:10px;
-
   right:15px;
-
   width:12px;
-
   height:90px;
-
   background:linear-gradient(90deg,#ccc,#777);
-
   border-radius:4px;
-
   transform-origin:top center;
-
   transform:rotate(20deg);
-
   transition:transform .4s ease;
-
   box-shadow:2px 2px 5px rgba(0,0,0,.4);
-
   z-index:5;
-
 }
-
 .tonearm.playing{transform:rotate(-10deg)}
-
 .vinyl-btn{
-
   background:var(--red);
-
   color:white;
-
   border:0;
-
   padding:8px 20px;
-
   border-radius:99px;
-
   font-weight:700;
-
   cursor:pointer;
-
   box-shadow:0 4px 12px rgba(217,43,53,.4);
-
   transition:background .2s,transform .1s;
-
 }
-
 .vinyl-btn:hover{background:#bd2029;transform:scale(1.05)}
 
 /* QUIZ DÍA 5 */
-
 .quiz-opt{
-
   background:rgba(255,255,255,.12);
-
   color:#fff;
-
   border:1px solid rgba(255,255,255,.25);
-
   padding:10px 18px;
-
   border-radius:99px;
-
   cursor:pointer;
-
   font-size:.9rem;
-
   font-weight:600;
-
   transition:all .2s ease;
-
   flex:1;
-
   min-width:110px;
-
   text-align:center;
-
 }
-
 .quiz-opt:hover:not(:disabled){background:rgba(255,255,255,.25);transform:translateY(-2px)}
-
 .quiz-opt.correct{background:#28a745!important;border-color:#28a745!important;color:#fff!important}
-
 .quiz-opt.wrong{background:#d92b35!important;border-color:#d92b35!important;opacity:.8}
 
 /* VHS DÍA 6 */
-
 .vhs-text{font-size:1rem;line-height:1.6;color:#fdfbf7;text-shadow:0 2px 4px rgba(0,0,0,.8);margin:0;animation:fadeInVHS .4s ease}
-
 @keyframes fadeInVHS{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-
 .vhs-input{
-
   width:100%;
-
   background:rgba(255,255,255,.07);
-
   border:1px solid rgba(255,255,255,.2);
-
   border-radius:10px;
-
   padding:10px;
-
   color:#fff;
-
   font-family:inherit;
-
   font-size:.9rem;
-
   resize:none;
-
   margin-top:8px;
-
 }
-
 .vhs-input:focus{outline:none;border-color:var(--red)}
 
 /* EXPERIENCIA INTERACTIVA DÍA 11 */
-
 .story11{text-align:center;padding:8px 2px 2px}
-
 .story11-progress{
-
   width:100%;
-
   height:5px;
-
   background:rgba(255,255,255,.12);
-
   border-radius:20px;
-
   overflow:hidden;
-
   margin:0 0 24px;
-
 }
-
 .story11-progress-fill{
-
   height:100%;
-
   width:14.285%;
-
   background:linear-gradient(90deg,#d92b35,#f7df94);
-
   border-radius:20px;
-
   transition:width .4s ease;
-
 }
-
 .story11-counter{
-
   color:#f3c68f;
-
   font-size:.76rem;
-
   letter-spacing:.16em;
-
   text-transform:uppercase;
-
   margin-bottom:14px;
-
   font-weight:700;
-
 }
-
 .story11-icon{
-
   font-size:2.8rem;
-
   margin:4px 0 14px;
-
   animation:storyFloat 2.5s ease-in-out infinite;
-
 }
-
 .story11-scene{
-
   min-height:190px;
-
   display:flex;
-
   flex-direction:column;
-
   justify-content:center;
-
   align-items:center;
-
   padding:12px 8px;
-
   animation:storyFade .4s ease;
-
 }
-
 .story11-scene h3{color:#f7df94;font-size:1.3rem;margin:0 0 16px}
-
-.story11-scene p{color:#f5eaee;line-height:1.8;font-size:.98rem;margin:0;max-width:430px}
-
+.story11-scene p{color:#f5eaee;line-height:1.8;font-size:.98rem;margin:0 0 12px;max-width:430px}
 .story11-highlight{color:#f3c68f;font-style:italic}
-
 .story11-buttons{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
-
 .story11-btn{
-
   border:1px solid rgba(255,255,255,.2);
-
   border-radius:99px;
-
   padding:10px 17px;
-
   cursor:pointer;
-
   font-weight:700;
-
   font-size:.85rem;
-
   transition:transform .2s,opacity .2s;
-
 }
-
 .story11-btn:hover{transform:translateY(-2px)}
-
 .story11-prev{background:rgba(255,255,255,.1);color:white}
-
 .story11-next{background:var(--gold-grad);color:#422902}
-
 .story11-btn:disabled{opacity:.3;cursor:not-allowed;transform:none}
-
 .story11-final{
-
   background:rgba(255,255,255,.055);
-
   border:1px solid rgba(247,223,148,.3);
-
   border-radius:16px;
-
   padding:20px 16px;
-
   text-align:left;
-
   animation:storyFade .6s ease;
-
 }
-
 .story11-final .signature{color:#f3c68f;text-align:center;font-style:italic;margin-top:18px}
-
 @keyframes storyFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-
 @keyframes storyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 
 footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
-
 .hidden{display:none!important}
-
 </style>
-
 </head>
 
 <body>
 
 <audio id="bgMusic" src="christmas.mp3" preload="auto" loop></audio>
-
 <audio id="song1Audio" src="song1.mp3" preload="auto"></audio>
+<audio id="rainAudio" src="rain.mp3" preload="auto" loop></audio>
 
 <button class="music-toggle" id="musicToggle">
-
   <span>🎵</span>
-
   <span id="musicText">Reproducir música</span>
-
 </button>
 
 <header class="wrap">
-
   <div class="eyebrow">Este diciembre, cada mañana tienes una sorpresa</div>
-
   <h1>Alondra</h1>
-
   <p class="tagline">24 días en los que te recuerdo lo mucho que te quiero.</p>
-
   <div class="header-sign">Con cariño, Santiago ♡</div>
-
 </header>
 
 <main class="wrap">
-
   <section class="welcome panel" id="welcome">
-
     <button class="envelope-button" id="envelope" aria-label="Abrir calendario">
-
       <span class="env-back"></span>
-
       <span class="env-left"></span>
-
       <span class="env-right"></span>
-
       <span class="env-flap"></span>
-
       <span class="seal">♡</span>
-
     </button>
-
     <p class="hint" id="hint">Toca el sobre para abrir tu calendario ♡</p>
-
   </section>
 
   <section class="calendar hidden" id="calendar">
-
     <div class="progress">
-
       <div class="progress-head">
-
         <span>Sorpresas descubiertas</span>
-
         <span id="count">0 / 24</span>
-
       </div>
-
       <div class="track">
-
         <div class="fill" id="fill"></div>
-
       </div>
-
     </div>
-
     <div class="grid" id="grid"></div>
-
     <p class="note">Cada día se desbloquea una nueva ventanita. Toca el día que corresponda para ver tu sorpresa. ♡</p>
-
   </section>
-
 </main>
 
 <div class="backdrop hidden" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-
   <article class="modal panel">
-
     <button class="close" id="close" aria-label="Cerrar">×</button>
-
     <div class="modal-date" id="modalDate"></div>
-
     <h2 id="modalTitle"></h2>
-
     <div class="modal-body" id="modalBody"></div>
-
   </article>
-
 </div>
 
 <footer>Hecho con cariño, para Alondra ♡</footer>
 
 <script>
-
 const CALENDAR_YEAR = 2026;
-
 const STORAGE_KEY = "primer-diciembre-juntos-v18-opened";
 
 function makeHeartCard(label,color,isGold=false){
-
   return `
-
     <div class="heart-card${isGold?' gold':''}">
-
       <svg viewBox="0 0 100 90" aria-hidden="true">
-
         <path d="M50 86 C50 86 6 58 6 28 C6 13 18 4 31 4 C40 4 47 9 50 16 C53 9 60 4 69 4 C82 4 94 13 94 28 C94 58 50 86 50 86 Z" fill="${color}"/>
-
       </svg>
-
       <span>${label}</span>
-
     </div>
-
   `;
-
 }
 
 const GIFTS = {
-
   1:{
-
     title:"¡Bienvenida a nuestro diciembre! ♡",
-
     text:"¡Bienvenida a nuestro primer diciembre juntos! 🎄♡\n\nQuería empezar este mes regalándote algo diferente: un pequeño detalle para acompañarte durante estos 24 días.\n\nOjalá cada ventanita te saque una sonrisa. Y aunque algunas sorpresas sean pequeñitas, quiero que sepas que las preparé pensando en ti.\n\nTe amoooo\n\nCon cariño,\nSantiago ♡"
-
   },
-
   2:{
-
     title:"5 cosas que amo de ti ♡",
-
     html:`
-
       <p style="margin:0 0 16px;color:#e0b6c0;font-size:.93rem;">Cada día encuentro más razones para quererte, pero hoy quería recordarte estas cinco:</p>
-
       <div class="hearts-wrap">
-
         ${makeHeartCard("Tus ojos","#d92b35")}
-
         ${makeHeartCard("Tu personalidad","#9e1c26")}
-
         ${makeHeartCard("Tu carita","#d92b35")}
-
         ${makeHeartCard("Tu pelo","#9e1c26")}
-
         ${makeHeartCard("Cómo me tratas cuando estamos juntos","#e8b948",true)}
-
       </div>
-
       <p style="margin:18px 0 0;color:#f3c68f;font-style:italic;font-size:.9rem;">Con cariño, Santiago ♡</p>
-
     `
-
   },
-
   3:{
-
     title:"Nuestra primer salida juntos",
-
     html:`
-
       <p style="margin:0 0 12px;color:#e0b6c0;font-size:.95rem;">¿Te acuerdas de este día? Fue la primera vez que nos agarramos de la mano…</p>
-
       <div style="margin:14px auto;width:100%;max-width:240px;border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,.2);box-shadow:0 8px 20px rgba(0,0,0,.4);background:#000;">
-
         <img src="zoo.jpg" alt="Nuestro día en el zoológico" style="width:100%;height:auto;display:block;">
-
       </div>
-
       <p style="margin:14px 0 0;color:#f3c68f;font-style:italic;font-size:.9rem;">Ese día supe que no te quería soltar nunca. ♡</p>
-
     `
-
   },
-
   4:{
-
     title:"Nuestra canción 🎶",
-
     html:`
-
       <p style="margin:0 0 14px;color:#e0b6c0;font-size:.95rem;">Hay canciones que simplemente describen lo que uno siente. Cada vez que escucho esta, pienso en ti.</p>
-
       <div class="vinyl-container">
-
         <div class="turntable">
-
           <div class="tonearm" id="tonearm"></div>
-
           <div class="vinyl-record" id="vinylRecord">
-
             <div class="vinyl-label"><div class="vinyl-center-hole"></div></div>
-
           </div>
-
         </div>
-
         <p style="margin:0;font-weight:700;color:#f3c68f;font-size:.95rem;">Risk It All — Bruno Mars</p>
-
         <button class="vinyl-btn" id="vinylPlayBtn">▶ Reproducir</button>
-
       </div>
-
       <p style="margin:14px 0 0;color:#e0b6c0;font-size:.88rem;font-style:italic;">Esta canción es sobre estar dispuesto a arriesgarlo todo por alguien especial. Y por ti, lo haría sin pensarlo. ♡</p>
-
     `
-
   },
-
   5:{
-
     title:"¿Cuánto me conoces? 🤔♡",
-
     html:`<div id="quiz-box"></div>`
-
   },
-
   6:{
-
     title:"Mis momentos favoritos contigo 🥺📼",
-
     html:`
-
       <div id="vhs-container" style="text-align:center;">
-
         <div id="vhs-screen" style="background:#0a0305;border:2px solid rgba(255,255,255,.2);border-radius:14px;padding:20px;min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden;box-shadow:inset 0 0 20px rgba(0,0,0,.8);">
-
           <div style="position:absolute;inset:0;background:linear-gradient(rgba(18,16,16,0) 50%,rgba(0,0,0,.25) 50%);background-size:100% 4px;pointer-events:none;opacity:.6;"></div>
-
           <div style="position:absolute;top:12px;left:16px;font-family:monospace;font-size:.75rem;color:#7ee787;letter-spacing:.15em;">▶ PLAY [SP]</div>
-
           <div style="position:absolute;top:12px;right:16px;font-family:monospace;font-size:.75rem;color:#ff7b72;letter-spacing:.1em;" id="vhs-counter">00:01</div>
-
           <div id="vhs-content" style="position:relative;z-index:2;width:100%;padding:10px;"></div>
-
         </div>
-
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;">
-
           <button id="vhs-prev" class="vinyl-btn" style="background:rgba(255,255,255,.15);font-size:.8rem;padding:6px 14px;">◀ Anterior</button>
-
           <span id="vhs-step" style="font-size:.85rem;color:#e0b6c0;font-family:monospace;">1 / 6</span>
-
           <button id="vhs-next" class="vinyl-btn" style="font-size:.8rem;padding:6px 14px;">Siguiente ▶</button>
-
         </div>
-
       </div>
-
     `
-
   },
-
   7:{
-
     title:"Para cuando tengas un día difícil 🥺❤️",
-
     html:`
-
       <div style="text-align:left;background:rgba(255,255,255,.05);padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,.12);">
-
         <p style="margin:0 0 14px;color:#f3c68f;font-weight:700;font-size:.95rem;text-align:center;">Para leer hoy o cuando más lo necesites ♡</p>
-
         <p style="margin:0 0 12px;color:#f5eaee;font-size:.95rem;line-height:1.7;">Recuerda que eres una de las personas más importantes de mi vida y que te amo con todo mi ser. 🥺❤️</p>
-
         <p style="margin:0 0 12px;color:#f5eaee;font-size:.95rem;line-height:1.7;">No importa qué tan difícil haya sido tu día o qué tan cansada te sientas, quiero que sepas que no estás sola. Conmigo no tienes que fingir que todo está bien. Puedes tener días malos, puedes llorar, puedes sentirte cansada y puedes tomarte tu tiempo.</p>
-
         <p style="margin:0 0 12px;color:#f5eaee;font-size:.95rem;line-height:1.7;">Ojalá pudiera hacer que todos tus días fueran bonitos, pero mientras eso no sea posible, quiero ser alguien con quien siempre puedas encontrar un poquito de tranquilidad.</p>
-
         <p style="margin:0 0 12px;color:#f5eaee;font-size:.95rem;line-height:1.7;">Estoy muy orgulloso de ti, de lo que eres y de todo lo que haces. Nunca olvides lo increíble que eres, incluso en esos días en los que tú misma no puedas verlo.</p>
-
         <p style="margin:14px 0 0;color:#f3c68f;font-style:italic;font-size:.95rem;text-align:center;">Te amo muchísimo, Alondra. Y no solamente en tus días bonitos, sino también en los difíciles. ❤️</p>
-
       </div>
-
     `
-
   },
-
   8:{
-
     title:"5 cosas que admiro de ti ♡",
-
     html:`
-
       <p style="margin:0 0 16px;color:#e0b6c0;font-size:.93rem;">Además de todo lo que te amo, hay muchas cosas de ti que me inspiran y me llenan de orgullo:</p>
-
       <div class="hearts-wrap">
-
         ${makeHeartCard("Tu responsabilidad","#d92b35")}
-
         ${makeHeartCard("Tu habilidad para el deporte","#9e1c26")}
-
         ${makeHeartCard("Cómo te preocupas por los demás","#d92b35")}
-
         ${makeHeartCard("Tu inteligencia","#9e1c26")}
-
         ${makeHeartCard("Que siempre estás para mí","#e8b948",true)}
-
       </div>
-
       <p style="margin:18px 0 0;color:#f3c68f;font-style:italic;font-size:.9rem;">Admirarte es una de mis cosas favoritas. ♡</p>
-
     `
-
   },
-
   9:{
-
     title:"",
-
     text:"Hoy quiero tomar este espacio para agradecerte por todo. Gracias por siempre estar para mí, en mis buenos y en mis malos momentos. Gracias por escucharme cuando necesito desahogarme aunque siempre sean las mismas tonterías. Gracias por haberme dado la oportunidad de ser tu novio, cada día me esfuerzo demasiado para ser la mejor versión de mí mismo y ser un buen novio para ti🫶🏼. Gracias por hacer que mis días tengan un color diferente, eres la razón de mis alegrías. Alondra, te amo con todo mi corazón, gracias por el simple hecho de ser tú misma💘."
-
   },
-
   10:{
-
     title:"Recordatorio👀",
-
     text:"Recuerda que ante mis ojos siempre vas a ser la mujer más linda del mundo y con el corazón mas bello de todoos, te amo muchísimooo💘"
-
   },
 
   /* DÍA 11: HISTORIA INTERACTIVA */
-
   11:{
-
     title:"Nuestra historia ♡",
-
     html:`
-
       <div class="story11">
-
         <div class="story11-progress">
-
           <div class="story11-progress-fill" id="story11Fill"></div>
-
         </div>
-
         <div class="story11-counter" id="story11Counter">RECUERDO 1 DE 7</div>
-
         <div id="story11Content"></div>
-
         <div class="story11-buttons">
-
           <button class="story11-btn story11-prev" id="story11Prev">← Anterior</button>
-
           <button class="story11-btn story11-next" id="story11Next">Siguiente →</button>
-
         </div>
-
       </div>
-
     `
-
   },
 
   24:{
-
     title:"¡Feliz Nochebuena! 🎄✨",
-
     text:"¡Llegó Nochebuena! 🎁\n\nEspero que hayas disfrutado cada uno de estos 24 días. Eres el mejor regalo que me pudo dar este año.\n\n¡Feliz Navidad, Alondra! Con todo mi cariño, Santiago. ♡"
-
   }
-
 };
 
 const COLLAGE_LAYOUT=[
-
   {day:7,span:"span-1x1",theme:"theme-white"},
-
   {day:15,span:"span-1x1",theme:"theme-dark-red"},
-
   {day:1,span:"span-2x1",theme:"theme-red"},
-
   {day:22,span:"span-1x1",theme:"theme-white"},
-
   {day:10,span:"span-1x1",theme:"theme-red"},
-
   {day:11,span:"span-2x2",theme:"gift-box gift-11",tag:"NUESTRO MES"},
-
   {day:4,span:"span-1x1",theme:"theme-white"},
-
   {day:19,span:"span-1x2",theme:"theme-white"},
-
   {day:9,span:"span-2x1",theme:"theme-red"},
-
   {day:20,span:"span-1x1",theme:"theme-dark-red"},
-
   {day:13,span:"span-1x1",theme:"theme-white"},
-
   {day:18,span:"span-1x1",theme:"theme-white"},
-
   {day:2,span:"span-1x1",theme:"theme-white"},
-
   {day:16,span:"span-1x1",theme:"theme-white"},
-
   {day:5,span:"span-2x1",theme:"theme-red"},
-
   {day:24,span:"span-2x2",theme:"gift-box",tag:"NOCHEBUENA"},
-
   {day:8,span:"span-1x1",theme:"theme-dark-red"},
-
   {day:14,span:"span-1x1",theme:"theme-red"},
-
   {day:3,span:"span-1x1",theme:"theme-white"},
-
   {day:21,span:"span-2x1",theme:"theme-dark-red"},
-
   {day:12,span:"span-2x1",theme:"theme-white"},
-
   {day:6,span:"span-1x1",theme:"theme-red"},
-
   {day:17,span:"span-1x1",theme:"theme-dark-red"},
-
   {day:23,span:"span-2x1",theme:"theme-red"}
-
 ];
 
 const opened=new Set(JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"));
-
 const grid=document.getElementById("grid");
-
 const today=new Date();
 
 function currentDay(){
-
   if(today.getFullYear()!==CALENDAR_YEAR||today.getMonth()!==11)return 0;
-
   return today.getDate();
-
 }
 
 function render(){
-
   grid.innerHTML="";
-
   const maxDay=currentDay();
 
   COLLAGE_LAYOUT.forEach(item=>{
-
     const day=item.day;
-
     const unlocked=day<=maxDay;
-
     const isGift=day===11||day===24;
-
     const button=document.createElement("button");
 
     button.className=`day ${item.span} ${item.theme}`+(day===maxDay?" today":"");
 
     if(isGift){
-
       const tag=document.createElement("span");
-
       tag.className="gift-tag";
-
       tag.textContent=item.tag;
 
       const bow=document.createElement("span");
-
       bow.className="gift-bow";
-
       bow.textContent="🎀";
 
       button.append(tag,bow);
-
     }
 
     if(opened.has(day)){
-
       const check=document.createElement("span");
-
       check.className="status-dot";
-
       check.textContent="✓";
-
       button.append(check);
-
     }
 
     const number=document.createElement("span");
-
     number.className="number";
-
     number.textContent=String(day);
-
     button.append(number);
 
     button.addEventListener("click",()=>handleCardClick(day,unlocked));
-
     grid.append(button);
-
   });
 
   document.getElementById("count").textContent=`${opened.size} / 24`;
-
   document.getElementById("fill").style.width=`${Math.min(opened.size/24*100,100)}%`;
-
 }
 
 let currentSongAudio=null;
 
+const bgMusic=document.getElementById("bgMusic");
+const song1Audio=document.getElementById("song1Audio");
+const rainAudio=document.getElementById("rainAudio");
+
+const musicToggle=document.getElementById("musicToggle");
+const musicText=document.getElementById("musicText");
+
+let isPlaying=false;
+
+function stopRainMusic(){
+  rainAudio.pause();
+  rainAudio.currentTime=0;
+}
+
 function handleCardClick(day,unlocked){
-
   const title=document.getElementById("modalTitle");
-
   const body=document.getElementById("modalBody");
 
   document.getElementById("modalDate").textContent=`DICIEMBRE ${day} · ${CALENDAR_YEAR}`;
 
   if(!unlocked){
-
     title.textContent=`Aún no es ${day} de diciembre 🤭`;
-
     body.innerHTML='<div class="pending">¡Sin hacer trampa! Esta sorpresa se desbloquea hasta que llegue su día.<br><br>Ten paciencia… ♡</div>';
-
     document.getElementById("backdrop").classList.remove("hidden");
-
     return;
-
   }
 
   const gift=GIFTS[day];
 
   if(gift){
-
     title.textContent=gift.title;
 
     if(gift.html){
-
       body.innerHTML=gift.html;
 
       /* LÓGICA DÍA 4: VINILO */
-
       if(day===4){
-
         setTimeout(()=>{
-
           const vinylPlayBtn=document.getElementById("vinylPlayBtn");
-
           const vinylRecord=document.getElementById("vinylRecord");
-
           const tonearm=document.getElementById("tonearm");
 
-          currentSongAudio=document.getElementById("song1Audio");
+          currentSongAudio=song1Audio;
 
           if(vinylPlayBtn&&currentSongAudio){
-
             if(!currentSongAudio.paused){
-
               vinylPlayBtn.textContent="⏸ Pausar";
-
               vinylRecord.classList.add("playing");
-
               tonearm.classList.add("playing");
-
             }
 
             vinylPlayBtn.addEventListener("click",()=>{
-
               if(currentSongAudio.paused){
-
                 currentSongAudio.play().then(()=>{
-
                   vinylPlayBtn.textContent="⏸ Pausar";
-
                   vinylRecord.classList.add("playing");
-
                   tonearm.classList.add("playing");
-
                 }).catch(e=>console.log("Error:",e));
-
               }else{
-
                 currentSongAudio.pause();
-
                 vinylPlayBtn.textContent="▶ Reproducir";
-
                 vinylRecord.classList.remove("playing");
-
                 tonearm.classList.remove("playing");
-
               }
-
             });
-
           }
-
         },50);
-
       }
 
       /* LÓGICA DÍA 5: QUIZ */
-
       if(day===5){
-
         setTimeout(()=>{
-
           const quizBox=document.getElementById("quiz-box");
 
           const questions=[
-
             {
-
               q:"¿Cuál es mi color favorito?",
-
               options:[
-
                 {text:"Rojo",correct:false},
-
                 {text:"Azul",correct:true},
-
                 {text:"Negro",correct:false}
-
               ]
-
             },
-
             {
-
               q:"¿Cuál es mi grupo musical favorito?",
-
               options:[
-
                 {text:"Morat",correct:false},
-
                 {text:"Coldplay",correct:false},
-
                 {text:"Zoé",correct:true}
-
               ]
-
             },
-
             {
-
               q:"¿Cuál es mi personaje favorito de Harry Potter?",
-
               options:[
-
                 {text:"Dobby",correct:true},
-
                 {text:"Harry Potter",correct:false},
-
                 {text:"Sirius Black",correct:false}
-
               ]
-
             }
-
           ];
 
           let currentQuestion=0;
-
           let score=0;
-
           let userAnswers=[];
 
           function showQuestion(){
-
             if(currentQuestion<questions.length){
-
               const qData=questions[currentQuestion];
 
               quizBox.innerHTML=`
-
                 <p style="margin:0 0 6px;color:#f3c68f;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;">Pregunta ${currentQuestion+1} de ${questions.length}</p>
-
                 <p style="margin:0 0 16px;font-weight:700;color:#fff;font-size:1.05rem;">${qData.q}</p>
-
                 <div style="display:flex;flex-direction:column;gap:10px;" id="optionsContainer"></div>
-
               `;
 
               const optContainer=document.getElementById("optionsContainer");
 
               qData.options.forEach(opt=>{
-
                 const btn=document.createElement("button");
-
                 btn.className="quiz-opt";
-
                 btn.textContent=opt.text;
-
                 btn.style.width="100%";
-
                 btn.style.textAlign="center";
 
                 btn.addEventListener("click",()=>{
-
                   document.querySelectorAll(".quiz-opt").forEach(b=>b.disabled=true);
 
                   if(opt.correct){
-
                     btn.classList.add("correct");
-
                     score++;
-
                   }else{
-
                     btn.classList.add("wrong");
 
                     Array.from(optContainer.children).forEach(child=>{
-
                       const matchedOpt=qData.options.find(o=>o.text===child.textContent);
-
                       if(matchedOpt&&matchedOpt.correct)child.classList.add("correct");
-
                     });
-
                   }
 
                   userAnswers.push({
-
                     question:qData.q,
-
                     selected:opt.text,
-
                     correct:opt.correct
-
                   });
 
                   setTimeout(()=>{
-
                     currentQuestion++;
-
                     showQuestion();
-
                   },1200);
-
                 });
 
                 optContainer.appendChild(btn);
-
               });
-
             }else{
-
               let gradeText="";
-
               const gradeColor="#f7df94";
 
               if(score===3){
-
                 gradeText="¡3 de 3! ¡Wooow! Todas bieeen Te amooo♡";
-
               }else if(score===2){
-
                 gradeText="¡2 de 3! Tendremos que pasar más tiempo juntos para que me conozcas más 🤭♡";
-
               }else{
-
                 gradeText=`¡${score} de 3! Tendremos que pasar más tiempo juntos para que me conozcas más 🤭♡`;
-
               }
 
               let summaryHtml=`
-
                 <div style="text-align:center;">
-
                   <h3 style="color:#f3c68f;margin:0 0 10px;font-size:1.3rem;">¡Quiz completado! 🎉</h3>
-
                   <p style="font-size:1.05rem;font-weight:bold;color:${gradeColor};margin-bottom:16px;">${gradeText}</p>
-
                   <div style="text-align:left;background:rgba(255,255,255,.05);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:10px;">
-
                     <p style="margin:0;font-size:.85rem;color:#e0b6c0;text-transform:uppercase;font-weight:bold;letter-spacing:.05em;">Resumen de tus respuestas:</p>
-
               `;
 
               userAnswers.forEach((ans,idx)=>{
-
                 const icon=ans.correct?"✅":"❌";
 
                 summaryHtml+=`
-
                   <div style="font-size:.9rem;border-top:1px solid rgba(255,255,255,.08);padding-top:8px;">
-
                     <span style="color:#f3c68f;">${idx+1}.</span> ${ans.question}<br>
-
                     <span style="color:${ans.correct?'#7ee787':'#ff7b72'};">Tu respuesta: ${ans.selected} ${icon}</span>
-
                   </div>
-
                 `;
-
               });
 
               summaryHtml+="</div></div>";
-
               quizBox.innerHTML=summaryHtml;
-
             }
-
           }
 
           showQuestion();
-
         },50);
-
       }
 
       /* LÓGICA DÍA 6: MOMENTOS VHS */
-
       if(day===6){
-
         setTimeout(()=>{
-
           const moments=[
-
             {
-
               text:"1. Un día que estábamos sentados juntos en clase, y me di cuenta de lo mucho que me gustabas, así que decidí que tenía que decírtelo. 💘",
-
               counter:"00:01"
-
             },
-
             {
-
               text:"2. Cuando me diste tu liga. ❤️‍🩹",
-
               counter:"00:02"
-
             },
-
             {
-
               text:"3. La primera vez que nos agarramos de la mano. ❤️‍🔥",
-
               counter:"00:03"
-
             },
-
             {
-
               text:"4. Cuando nos hicimos novios y después de eso nos abrazamos. 💝",
-
               counter:"00:04"
-
             },
-
             {
-
               text:"5. Siempre que estamos juntos, hablando de cualquier tontería, o simplemente estando callados, pero juntos. 🫶🏼",
-
               counter:"00:05"
-
             },
-
             {
-
               isInput:true,
-
               text:"¿Cuál es tu momento favorito de nosotros? Escríbelo aquí 🥺♡",
-
               counter:"00:06"
-
             }
-
           ];
 
           let currentIndex=0;
 
           const contentDiv=document.getElementById("vhs-content");
-
           const counterDiv=document.getElementById("vhs-counter");
-
           const stepDiv=document.getElementById("vhs-step");
-
           const prevBtn=document.getElementById("vhs-prev");
-
           const nextBtn=document.getElementById("vhs-next");
 
           function updateVHS(){
-
             const current=moments[currentIndex];
 
             counterDiv.textContent=current.counter;
-
             stepDiv.textContent=`${currentIndex+1} / ${moments.length}`;
-
             prevBtn.style.visibility=currentIndex===0?"hidden":"visible";
-
             nextBtn.textContent=currentIndex===moments.length-1?"Finalizar ♡":"Siguiente ▶";
 
             if(current.isInput){
-
               const savedMemory=localStorage.getItem("vhs-user-memory")||"";
 
               contentDiv.innerHTML=`
-
                 <p class="vhs-text" style="color:#f3c68f;font-weight:700;margin-bottom:6px;">${current.text}</p>
-
                 <textarea id="userMemoryInput" class="vhs-input" rows="3" placeholder="Escribe aquí tu recuerdo favorito...">${savedMemory}</textarea>
-
               `;
 
               const textarea=document.getElementById("userMemoryInput");
 
               textarea.addEventListener("input",e=>{
-
                 localStorage.setItem("vhs-user-memory",e.target.value);
-
               });
-
             }else{
-
               contentDiv.innerHTML=`<p class="vhs-text">${current.text}</p>`;
-
             }
-
           }
 
           prevBtn.addEventListener("click",()=>{
-
             if(currentIndex>0){
-
               currentIndex--;
-
               updateVHS();
-
             }
-
           });
 
           nextBtn.addEventListener("click",()=>{
-
             if(currentIndex<moments.length-1){
-
               currentIndex++;
-
               updateVHS();
-
             }else{
-
               nextBtn.textContent="¡Guardado! ♡";
-
               setTimeout(()=>closeModal(),600);
-
             }
-
           });
 
           updateVHS();
-
         },50);
-
       }
 
       /* LÓGICA DÍA 11: HISTORIA INTERACTIVA */
-
       if(day===11){
 
+        // Detener las otras canciones
+        bgMusic.pause();
+        song1Audio.pause();
+
+        // Actualizar el botón de música general
+        isPlaying=false;
+        musicText.textContent="Reproducir música";
+        musicToggle.style.background="rgba(217,43,53,.9)";
+
+        // Reproducir In the Rain desde el principio
+        rainAudio.currentTime=0;
+
+        rainAudio.play().catch(err=>{
+          console.log("No se pudo reproducir In the Rain:",err);
+        });
+
         setTimeout(()=>{
-
           const scenes=[
-
             {
-
               icon:"❤️‍🩹",
-
               title:"Todo comenzó sin saberlo...",
-
               text:`
-
                 <p>¿Quién diría que llegaríamos aquí?</p>
-
                 <p>Al principio prácticamente no hablábamos. Éramos dos compañeros de salón, sin imaginar todo lo que algún día llegaríamos a significar el uno para el otro.</p>
-
                 <p class="story11-highlight">Y pensar que nuestra historia ya estaba comenzando...</p>
-
               `
-
             },
-
             {
-
               icon:"...",
-
               title:"Poco a poco...",
-
               text:`
-
                 <p>Con el tiempo comenzamos a convivir más. Cuando en el reto 4 de 1º nos sentaron juntos, o cuando empezamos a hacer lo de Alerta Primavera.</p>
-
                 <p>Poco a poco fui conociéndote, descubriendo tu forma de ser y disfrutando cada vez más de esos momentos contigo.</p>
-
                 <p class="story11-highlight">Sin darme cuenta, empezabas a ser alguien especial.</p>
-
               `
-
             },
-
             {
-
               icon:"💗",
-
               title:"Algo estaba cambiando",
-
               text:`
-
                 <p>Empezaste a parecerme muy bonita. Y entonces apareció una pregunta en mi cabeza:</p>
-
                 <p class="story11-highlight">¿Y si de verdad me gusta?</p>
-
                 <p>No fue algo que sucediera de un día para otro. Fue poco a poco. Y aunque me daba miedo sentir algo por alguien que era mi amiga, cada vez tenía más claro lo que sentía.</p>
-
               `
-
             },
-
             {
-
               icon:"✉️",
-
               title:"Decidí decírtelo",
-
               text:`
-
                 <p>Después de darle tantas vueltas, llegó el momento de dejar de guardarme lo que sentía.</p>
-
                 <p>Te escribí aquella carta para confesarte mis sentimientos. Quería que supieras lo especial que te habías vuelto para mí.</p>
-
                 <p class="story11-highlight">Fue mi manera de abrirte mi corazón.</p>
-
               `
-
             },
-
             {
-
               icon:"🕚",
-
               title:"11:11 — Mi deseo",
-
               text:`
-
                 <p>Y entonces llegó aquel momento que siempre voy a recordar: mi declaración de las 11:11.</p>
-
                 <p>Preparé ese pequeño espacio con un deseo muy especial. No era solamente una página: era una forma de decirte cuánto significabas para mí y lo mucho que quería vivir algo contigo.</p>
-
                 <p class="story11-highlight">Las 11:11 dejaron de ser una hora cualquiera.</p>
-
                 <p>Porque desde entonces tiene un significado que siempre será nuestro. ♡</p>
-
               `
-
             },
-
             {
-
               icon:"🥹",
-
               title:"Y dijiste que sí...",
-
               text:`
-
                 <p>Llegó el momento de saber tu respuesta. Y cuando me diste la oportunidad de ser tu novio, comenzó una de las etapas más bonitas que he vivido.</p>
-
                 <p>Después llegó aquel abrazo que también guardo con muchísimo cariño.</p>
-
                 <p class="story11-highlight">Ya no éramos solamente dos amigos cercanos. Ahora éramos nosotros. ❤️</p>
-
               `
-
             },
-
             {
-
               icon:"❤️",
-
               title:"Un mes contigo",
-
               final:true,
-
               text:`
-
                 <div class="story11-final">
-
                   <p style="text-align:center;color:#f7df94;font-size:1.5rem;font-weight:800;margin:0 0 18px;">1 MES ♡</p>
-
                   <p>Si alguien me hubiera dicho que esa persona con la que prácticamente no hablaba terminaría convirtiéndose en alguien tan importante para mí, probablemente no lo habría creído.</p>
-
                   <p>Y sin embargo, aquí estamos. Hace un mes me diste la oportunidad de vivir algo que durante mucho tiempo solamente me había imaginado.</p>
-
                   <p>Gracias por cada risa, cada conversación, cada abrazo y cada momento que hemos compartido. Me hace muy feliz poder llamarte mi novia.</p>
-
                   <p>No sé cuántas páginas más tendrá nuestra historia, pero sí sé que me hace muchísima ilusión seguir escribiéndolas contigo.</p>
-
                   <p class="signature">
-
                     Feliz primer mes, Alondra.<br>
-
                     Te amo muchísimo. ❤️<br><br>
-
                     Con cariño,<br>
-
                     Santiago ♡
-
                   </p>
-
                 </div>
-
               `
-
             }
-
           ];
 
           let currentScene=0;
 
           const content=document.getElementById("story11Content");
-
           const counter=document.getElementById("story11Counter");
-
           const fill=document.getElementById("story11Fill");
-
           const prev=document.getElementById("story11Prev");
-
           const next=document.getElementById("story11Next");
 
           function showScene(){
-
             const scene=scenes[currentScene];
 
             counter.textContent=`RECUERDO ${currentScene+1} DE ${scenes.length}`;
-
             fill.style.width=`${((currentScene+1)/scenes.length)*100}%`;
 
             content.innerHTML=`
-
               <div class="story11-scene">
-
                 <div class="story11-icon">${scene.icon}</div>
-
                 <h3>${scene.title}</h3>
-
                 <div>${scene.text}</div>
-
               </div>
-
             `;
 
             prev.disabled=currentScene===0;
-
             next.textContent=scene.final?"Volver al inicio ↺":"Siguiente →";
-
           }
 
           prev.addEventListener("click",()=>{
-
             if(currentScene>0){
-
               currentScene--;
-
               showScene();
-
             }
-
           });
 
           next.addEventListener("click",()=>{
-
             if(currentScene<scenes.length-1){
-
               currentScene++;
-
             }else{
-
               currentScene=0;
-
             }
-
             showScene();
-
           });
 
           showScene();
-
         },50);
-
       }
 
     }else{
-
       body.textContent=gift.text;
-
     }
-
   }else{
-
     title.textContent=`La sorpresa del día ${day} ♡`;
-
     body.innerHTML='<div class="pending">Esta ventanita todavía está guardando su sorpresa.<br><br>Vuelve pronto… ♡</div>';
-
   }
 
   document.getElementById("backdrop").classList.remove("hidden");
 
   opened.add(day);
-
   localStorage.setItem(STORAGE_KEY,JSON.stringify([...opened]));
-
   render();
-
 }
 
 function closeModal(){
-
   document.getElementById("backdrop").classList.add("hidden");
 
-  if(currentSongAudio&&!currentSongAudio.paused){
+  // Detener In the Rain al cerrar la ventana
+  stopRainMusic();
 
+  if(currentSongAudio&&!currentSongAudio.paused){
     currentSongAudio.pause();
 
     const vinylPlayBtn=document.getElementById("vinylPlayBtn");
-
     const vinylRecord=document.getElementById("vinylRecord");
-
     const tonearm=document.getElementById("tonearm");
 
     if(vinylPlayBtn)vinylPlayBtn.textContent="▶ Reproducir";
-
     if(vinylRecord)vinylRecord.classList.remove("playing");
-
     if(tonearm)tonearm.classList.remove("playing");
-
   }
-
 }
 
 /* MÚSICA DE FONDO */
-
-const bgMusic=document.getElementById("bgMusic");
-
-const musicToggle=document.getElementById("musicToggle");
-
-const musicText=document.getElementById("musicText");
-
-let isPlaying=false;
-
 musicToggle.addEventListener("click",()=>{
+  // Evitar que In the Rain suene al mismo tiempo
+  stopRainMusic();
 
   if(isPlaying){
-
     bgMusic.pause();
-
     musicText.textContent="Reproducir música";
-
     musicToggle.style.background="rgba(217,43,53,.9)";
-
     isPlaying=false;
-
   }else{
-
     bgMusic.play().then(()=>{
-
       musicText.textContent="Pausar música";
-
       musicToggle.style.background="#28a745";
-
       isPlaying=true;
-
     }).catch(err=>{
-
       console.log("No se pudo reproducir:",err);
-
     });
-
   }
-
 });
 
 /* ABRIR CALENDARIO */
-
 document.getElementById("envelope").addEventListener("click",()=>{
-
   document.getElementById("welcome").classList.add("hidden");
-
   document.getElementById("calendar").classList.remove("hidden");
-
   render();
-
   window.scrollTo({top:0,behavior:"smooth"});
-
 });
 
 /* CERRAR VENTANA */
-
 document.getElementById("close").addEventListener("click",closeModal);
 
 document.getElementById("backdrop").addEventListener("click",e=>{
-
   if(e.target.id==="backdrop")closeModal();
-
 });
 
 document.addEventListener("keydown",e=>{
-
   if(e.key==="Escape")closeModal();
-
 });
-
 </script>
 
 </body>
-
 </html>
