@@ -35,7 +35,6 @@ h1{font-size:clamp(2.8rem,8vw,4.5rem);font-weight:800;color:var(--white);margin:
 .tagline{font-size:1rem;color:#e0b6c0;max-width:500px;margin:0 auto;line-height:1.5}
 .header-sign{font-style:italic;color:#f3c68f;font-size:.95rem;margin-top:6px}
 
-/* BOTÓN DE MÚSICA */
 .music-toggle{
   position:fixed;
   bottom:20px;
@@ -113,7 +112,6 @@ h1{font-size:clamp(2.8rem,8vw,4.5rem);font-weight:800;color:var(--white);margin:
 .track{height:7px;border-radius:20px;background:rgba(255,255,255,.12);overflow:hidden}
 .fill{height:100%;width:0;background:linear-gradient(90deg,#d92b35,#f7df94);border-radius:20px;transition:width .35s ease}
 
-/* COLLAGE */
 .grid{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -467,6 +465,53 @@ h1{font-size:clamp(2.8rem,8vw,4.5rem);font-weight:800;color:var(--white);margin:
 @keyframes storyFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes storyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 
+/* GALERÍA DÍA 12 */
+.gallery12{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:14px;
+  padding:4px 0 8px;
+}
+.gallery12-item{
+  position:relative;
+  min-height:112px;
+  padding:22px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  border-radius:16px;
+  background:linear-gradient(135deg,rgba(217,43,53,.22),rgba(130,23,32,.5));
+  border:1px solid rgba(247,223,148,.35);
+  box-shadow:0 8px 20px rgba(0,0,0,.25);
+  animation:storyFade .45s ease both;
+}
+.gallery12-item:nth-child(2){animation-delay:.1s}
+.gallery12-item:nth-child(3){animation-delay:.2s}
+.gallery12-number{
+  flex:0 0 42px;
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--gold-grad);
+  color:#422902;
+  font-size:1.1rem;
+  font-weight:800;
+}
+.gallery12-text{
+  color:#fff7f0;
+  font-size:1rem;
+  line-height:1.5;
+  font-weight:650;
+  text-align:left;
+}
+@media(max-width:380px){
+  .gallery12-item{padding:18px 14px;gap:12px}
+  .gallery12-text{font-size:.92rem}
+}
+
 footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
 .hidden{display:none!important}
 </style>
@@ -647,7 +692,6 @@ const GIFTS = {
     text:"Recuerda que ante mis ojos siempre vas a ser la mujer más linda del mundo y con el corazón mas bello de todoos, te amo muchísimooo💘"
   },
 
-  /* DÍA 11: HISTORIA INTERACTIVA */
   11:{
     title:"Nuestra historia ♡",
     html:`
@@ -660,6 +704,28 @@ const GIFTS = {
         <div class="story11-buttons">
           <button class="story11-btn story11-prev" id="story11Prev">← Anterior</button>
           <button class="story11-btn story11-next" id="story11Next">Siguiente →</button>
+        </div>
+      </div>
+    `
+  },
+
+  12:{
+    title:"Cosas que nos hacen ser nosotros",
+    html:`
+      <div class="gallery12">
+        <div class="gallery12-item">
+          <span class="gallery12-number">1</span>
+          <span class="gallery12-text">que no me pones atención🤗</span>
+        </div>
+
+        <div class="gallery12-item">
+          <span class="gallery12-number">2</span>
+          <span class="gallery12-text">decir tonterías al mismo tiempo🔥</span>
+        </div>
+
+        <div class="gallery12-item">
+          <span class="gallery12-number">3</span>
+          <span class="gallery12-text">que estoy de chistoso, te enojas y luego estoy rogándote que me perdones🥺</span>
         </div>
       </div>
     `
@@ -788,7 +854,6 @@ function handleCardClick(day,unlocked){
     if(gift.html){
       body.innerHTML=gift.html;
 
-      /* LÓGICA DÍA 4: VINILO */
       if(day===4){
         setTimeout(()=>{
           const vinylPlayBtn=document.getElementById("vinylPlayBtn");
@@ -822,7 +887,6 @@ function handleCardClick(day,unlocked){
         },50);
       }
 
-      /* LÓGICA DÍA 5: QUIZ */
       if(day===5){
         setTimeout(()=>{
           const quizBox=document.getElementById("quiz-box");
@@ -946,7 +1010,6 @@ function handleCardClick(day,unlocked){
         },50);
       }
 
-      /* LÓGICA DÍA 6: MOMENTOS VHS */
       if(day===6){
         setTimeout(()=>{
           const moments=[
@@ -1032,19 +1095,14 @@ function handleCardClick(day,unlocked){
         },50);
       }
 
-      /* LÓGICA DÍA 11: HISTORIA INTERACTIVA */
       if(day===11){
-
-        // Detener las otras canciones
         bgMusic.pause();
         song1Audio.pause();
 
-        // Actualizar el botón de música general
         isPlaying=false;
         musicText.textContent="Reproducir música";
         musicToggle.style.background="rgba(217,43,53,.9)";
 
-        // Reproducir In the Rain desde el principio
         rainAudio.currentTime=0;
 
         rainAudio.play().catch(err=>{
@@ -1194,7 +1252,6 @@ function handleCardClick(day,unlocked){
 function closeModal(){
   document.getElementById("backdrop").classList.add("hidden");
 
-  // Detener In the Rain al cerrar la ventana
   stopRainMusic();
 
   if(currentSongAudio&&!currentSongAudio.paused){
@@ -1212,7 +1269,6 @@ function closeModal(){
 
 /* MÚSICA DE FONDO */
 musicToggle.addEventListener("click",()=>{
-  // Evitar que In the Rain suene al mismo tiempo
   stopRainMusic();
 
   if(isPlaying){
