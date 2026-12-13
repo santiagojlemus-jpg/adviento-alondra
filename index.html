@@ -512,6 +512,107 @@ h1{font-size:clamp(2.8rem,8vw,4.5rem);font-weight:800;color:var(--white);margin:
   .gallery12-text{font-size:.92rem}
 }
 
+/* TARJETAS APILADAS DÍA 13 */
+.stack13{
+  position:relative;
+  width:100%;
+  max-width:340px;
+  height:270px;
+  margin:24px auto 12px;
+  perspective:1000px;
+}
+.stack13-card{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:230px;
+  padding:28px 22px;
+  border:1px solid rgba(130,23,32,.18);
+  border-radius:20px;
+  background:linear-gradient(145deg,#fffdf8,#f4e9df);
+  color:#821720;
+  box-shadow:0 12px 28px rgba(0,0,0,.35);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  cursor:pointer;
+  transform-origin:bottom center;
+  overflow:hidden;
+  transition:transform .45s ease,opacity .4s ease;
+}
+.stack13-card::before{
+  content:"";
+  position:absolute;
+  inset:9px;
+  border:1px solid rgba(130,23,32,.18);
+  border-radius:13px;
+  pointer-events:none;
+}
+.stack13-card:nth-child(1){z-index:5}
+.stack13-card:nth-child(2){
+  z-index:4;
+  transform:translateY(9px) rotate(3deg) scale(.97);
+}
+.stack13-card:nth-child(3){
+  z-index:3;
+  transform:translateY(17px) rotate(-3deg) scale(.94);
+}
+.stack13-card:nth-child(4){
+  z-index:2;
+  transform:translateY(24px) rotate(4deg) scale(.91);
+}
+.stack13-card:nth-child(5){
+  z-index:1;
+  transform:translateY(30px) rotate(-4deg) scale(.88);
+}
+.stack13-card.is-leaving{
+  transform:translate(120%,-35%) rotate(18deg)!important;
+  opacity:0;
+  pointer-events:none;
+}
+.stack13-number{
+  color:#bd8b3c;
+  font-size:.8rem;
+  font-weight:800;
+  letter-spacing:.22em;
+  margin-bottom:20px;
+}
+.stack13-icon{
+  font-size:2.8rem;
+  margin-bottom:16px;
+}
+.stack13-text{
+  font-family:Georgia,serif;
+  font-size:1.35rem;
+  line-height:1.4;
+  font-weight:700;
+  max-width:260px;
+}
+.stack13-final .stack13-text{
+  color:#a51e2b;
+  font-size:1.5rem;
+}
+.stack13-hint{
+  color:#e0b6c0;
+  font-size:.82rem;
+  margin-top:8px;
+  letter-spacing:.04em;
+}
+.stack13-counter{
+  color:#f3c68f;
+  font-size:.78rem;
+  letter-spacing:.12em;
+  font-weight:700;
+  margin-top:8px;
+}
+@media(max-width:380px){
+  .stack13{height:255px}
+  .stack13-card{height:215px;padding:24px 18px}
+  .stack13-text{font-size:1.2rem}
+}
+
 footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
 .hidden{display:none!important}
 </style>
@@ -691,7 +792,6 @@ const GIFTS = {
     title:"Recordatorio👀",
     text:"Recuerda que ante mis ojos siempre vas a ser la mujer más linda del mundo y con el corazón mas bello de todoos, te amo muchísimooo💘"
   },
-
   11:{
     title:"Nuestra historia ♡",
     html:`
@@ -708,7 +808,6 @@ const GIFTS = {
       </div>
     `
   },
-
   12:{
     title:"Cosas que nos hacen ser nosotros",
     html:`
@@ -717,12 +816,10 @@ const GIFTS = {
           <span class="gallery12-number">1</span>
           <span class="gallery12-text">que no me pones atención🤗</span>
         </div>
-
         <div class="gallery12-item">
           <span class="gallery12-number">2</span>
           <span class="gallery12-text">decir tonterías al mismo tiempo🔥</span>
         </div>
-
         <div class="gallery12-item">
           <span class="gallery12-number">3</span>
           <span class="gallery12-text">que estoy de chistoso, te enojas y luego estoy rogándote que me perdones🥺</span>
@@ -730,7 +827,39 @@ const GIFTS = {
       </div>
     `
   },
-
+  13:{
+    title:"Cosas que me gustaría vivir contigo",
+    html:`
+      <div class="stack13" id="stack13">
+        <button class="stack13-card" type="button">
+          <span class="stack13-number">01</span>
+          <span class="stack13-icon">⚽</span>
+          <span class="stack13-text">Ir al estadio a ver un Atlas vs. Chivas</span>
+        </button>
+        <button class="stack13-card" type="button">
+          <span class="stack13-number">02</span>
+          <span class="stack13-icon">✈️</span>
+          <span class="stack13-text">Viajar a algún lado</span>
+        </button>
+        <button class="stack13-card" type="button">
+          <span class="stack13-number">03</span>
+          <span class="stack13-icon">🍿</span>
+          <span class="stack13-text">Hacer una tarde de películas</span>
+        </button>
+        <button class="stack13-card" type="button">
+          <span class="stack13-number">04</span>
+          <span class="stack13-icon">🎬</span>
+          <span class="stack13-text">Una salida al cine</span>
+        </button>
+        <button class="stack13-card stack13-final" type="button">
+          <span class="stack13-icon">♡</span>
+          <span class="stack13-text">Y muchas más contigo ♡</span>
+        </button>
+      </div>
+      <div class="stack13-hint" id="stack13Hint">Toca la tarjeta para descubrir la siguiente</div>
+      <div class="stack13-counter" id="stack13Counter">1 / 5</div>
+    `
+  },
   24:{
     title:"¡Feliz Nochebuena! 🎄✨",
     text:"¡Llegó Nochebuena! 🎁\n\nEspero que hayas disfrutado cada uno de estos 24 días. Eres el mejor regalo que me pudo dar este año.\n\n¡Feliz Navidad, Alondra! Con todo mi cariño, Santiago. ♡"
@@ -853,6 +982,53 @@ function handleCardClick(day,unlocked){
 
     if(gift.html){
       body.innerHTML=gift.html;
+
+      /* INTERACCIÓN TARJETAS DÍA 13 */
+      if(day===13){
+        setTimeout(()=>{
+          const stack=document.getElementById("stack13");
+          const counter=document.getElementById("stack13Counter");
+          const hint=document.getElementById("stack13Hint");
+
+          if(!stack)return;
+
+          let current=0;
+          const cards=Array.from(stack.children);
+          let isAnimating=false;
+
+          function updateStack(){
+            cards.forEach((card,index)=>{
+              card.style.display=index<current?"none":"flex";
+              card.classList.remove("is-leaving");
+            });
+
+            counter.textContent=`${current+1} / ${cards.length}`;
+
+            if(current===cards.length-1){
+              hint.textContent="♡";
+            }else{
+              hint.textContent="Toca la tarjeta para descubrir la siguiente";
+            }
+          }
+
+          cards.forEach(card=>{
+            card.addEventListener("click",()=>{
+              if(current>=cards.length-1||isAnimating)return;
+
+              isAnimating=true;
+              card.classList.add("is-leaving");
+
+              setTimeout(()=>{
+                current++;
+                updateStack();
+                isAnimating=false;
+              },400);
+            });
+          });
+
+          updateStack();
+        },50);
+      }
 
       if(day===4){
         setTimeout(()=>{
