@@ -613,6 +613,64 @@ h1{font-size:clamp(2.8rem,8vw,4.5rem);font-weight:800;color:var(--white);margin:
   .stack13-text{font-size:1.2rem}
 }
 
+/* EXPERIENCIA INTERACTIVA DÍA 14 */
+.moments14{
+  max-width:380px;
+  margin:20px auto 8px;
+  text-align:center;
+}
+.moments14-card{
+  min-height:220px;
+  padding:28px 22px;
+  border-radius:20px;
+  background:linear-gradient(145deg,#fffdf8,#f4e9df);
+  color:#821720;
+  border:1px solid rgba(247,223,148,.6);
+  box-shadow:0 12px 28px rgba(0,0,0,.3);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  animation:storyFade .45s ease;
+}
+.moments14-icon{
+  font-size:2.8rem;
+  margin-bottom:18px;
+}
+.moments14-text{
+  font-family:Georgia,serif;
+  font-size:1.3rem;
+  line-height:1.5;
+  font-weight:700;
+  max-width:300px;
+}
+.moments14-card.final{
+  background:linear-gradient(145deg,#f7df94,#dfa62e);
+  color:#54200f;
+}
+.moments14-card.final .moments14-text{
+  font-size:1.25rem;
+}
+.moments14-counter{
+  color:#f3c68f;
+  font-size:.78rem;
+  letter-spacing:.12em;
+  font-weight:700;
+  margin-top:18px;
+}
+.moments14-btn{
+  margin-top:18px;
+  background:var(--gold-grad);
+  color:#422902;
+  border:0;
+  border-radius:99px;
+  padding:11px 22px;
+  font-weight:800;
+  cursor:pointer;
+  transition:transform .2s;
+}
+.moments14-btn:hover{transform:translateY(-2px)}
+
 footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
 .hidden{display:none!important}
 </style>
@@ -860,6 +918,21 @@ const GIFTS = {
       <div class="stack13-counter" id="stack13Counter">1 / 5</div>
     `
   },
+  14:{
+    title:"Si pudiéramos detener el tiempo... ♡",
+    html:`
+      <div class="moments14">
+        <div class="moments14-card" id="moments14Card">
+          <div class="moments14-icon" id="moments14Icon">⏳</div>
+          <div class="moments14-text" id="moments14Text">
+            Hay momentos contigo que quisiera que duraran un poquito más...
+          </div>
+        </div>
+        <div class="moments14-counter" id="moments14Counter">UNA PEQUEÑA IDEA ♡</div>
+        <button class="moments14-btn" id="moments14Next">Descubrir ♡</button>
+      </div>
+    `
+  },
   24:{
     title:"¡Feliz Nochebuena! 🎄✨",
     text:"¡Llegó Nochebuena! 🎁\n\nEspero que hayas disfrutado cada uno de estos 24 días. Eres el mejor regalo que me pudo dar este año.\n\n¡Feliz Navidad, Alondra! Con todo mi cariño, Santiago. ♡"
@@ -1027,6 +1100,59 @@ function handleCardClick(day,unlocked){
           });
 
           updateStack();
+        },50);
+      }
+
+      /* EXPERIENCIA INTERACTIVA DÍA 14 */
+      if(day===14){
+        setTimeout(()=>{
+          const moments=[
+            {
+              icon:"🤗",
+              text:"Que los abrazos no tuvieran un fin"
+            },
+            {
+              icon:"❤️",
+              text:"Que siempre encontráramos un tiempo para estar juntos"
+            },
+            {
+              icon:"😂",
+              text:"Que nunca nos falten motivos para reírnos"
+            },
+            {
+              icon:"🥺",
+              text:"No todos los días son perfectos, pero estar contigo los hace mucho mejores🥺",
+              final:true
+            }
+          ];
+
+          let current=0;
+
+          const card=document.getElementById("moments14Card");
+          const icon=document.getElementById("moments14Icon");
+          const text=document.getElementById("moments14Text");
+          const counter=document.getElementById("moments14Counter");
+          const next=document.getElementById("moments14Next");
+
+          function showMoment(){
+            const moment=moments[current];
+
+            card.classList.toggle("final",!!moment.final);
+            icon.textContent=moment.icon;
+            text.textContent=moment.text;
+            counter.textContent=`${current+1} DE ${moments.length} ♡`;
+
+            next.textContent=current===moments.length-1
+              ?"Volver a leer ♡"
+              :"Siguiente →";
+          }
+
+          next.addEventListener("click",()=>{
+            current=current===moments.length-1?0:current+1;
+            showMoment();
+          });
+
+          showMoment();
         },50);
       }
 
