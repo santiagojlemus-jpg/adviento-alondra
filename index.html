@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -671,8 +670,6 @@ h1{font-size:clamp(2.8rem,8vw,4.5rem);font-weight:800;color:var(--white);margin:
 }
 .moments14-btn:hover{transform:translateY(-2px)}
 
-footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
-.hidden{display:none!important}
 /* DÍA 15 - CÓMO ME EMPEZASTE A GUSTAR */
 .story15{
   max-width:460px;
@@ -680,7 +677,6 @@ footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
   text-align:left;
   color:#4d2024;
 }
-
 .story15-intro{
   text-align:center;
   font-family:Georgia,serif;
@@ -689,7 +685,6 @@ footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
   margin-bottom:22px;
   font-style:italic;
 }
-
 .story15-paper{
   background:linear-gradient(145deg,#fffdf8,#f5e9df);
   border-radius:18px;
@@ -699,7 +694,6 @@ footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
   line-height:1.75;
   font-size:.96rem;
 }
-
 .story15-paper h3{
   font-family:Georgia,serif;
   text-align:center;
@@ -707,11 +701,7 @@ footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
   font-size:1.45rem;
   margin:0 0 22px;
 }
-
-.story15-paper p{
-  margin:0 0 17px;
-}
-
+.story15-paper p{margin:0 0 17px}
 .story15-paper .story15-ending{
   text-align:center;
   font-family:Georgia,serif;
@@ -720,12 +710,103 @@ footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
   color:#821720;
   margin-top:25px;
 }
-
 .story15-heart{
   text-align:center;
   font-size:1.8rem;
   margin-top:15px;
 }
+
+/* DÍA 16 - SOBRES INTERACTIVOS */
+.letters16{
+  max-width:440px;
+  margin:10px auto;
+  text-align:center;
+}
+.letters16-intro{
+  color:#e0b6c0;
+  font-size:.93rem;
+  line-height:1.6;
+  margin:0 0 20px;
+}
+.letters16-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.letter16{
+  min-height:125px;
+  border:1px solid rgba(247,223,148,.35);
+  border-radius:15px;
+  background:linear-gradient(145deg,#a51e2b,#70131c);
+  color:#fff;
+  padding:15px 10px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  box-shadow:0 8px 18px rgba(0,0,0,.25);
+  transition:transform .2s,background .3s,border-color .3s;
+}
+.letter16:hover{
+  transform:translateY(-4px);
+  border-color:#f7df94;
+}
+.letter16-icon{
+  font-size:2.2rem;
+  line-height:1;
+}
+.letter16-label{
+  font-size:.78rem;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.letter16.opened{
+  background:linear-gradient(145deg,#f7df94,#dfa62e);
+  color:#54200f;
+  border-color:#fff0bd;
+}
+.letter16-message{
+  display:none;
+  grid-column:1/-1;
+  padding:20px 17px;
+  border-radius:16px;
+  background:linear-gradient(145deg,#fffdf8,#f4e9df);
+  color:#821720;
+  border:1px solid rgba(247,223,148,.6);
+  box-shadow:0 10px 25px rgba(0,0,0,.28);
+  font-family:Georgia,serif;
+  font-size:1.08rem;
+  font-weight:700;
+  line-height:1.6;
+  animation:storyFade .35s ease;
+}
+.letter16-message.visible{display:block}
+.letters16-counter{
+  margin-top:18px;
+  color:#f3c68f;
+  font-size:.78rem;
+  letter-spacing:.12em;
+  font-weight:700;
+}
+.letters16-closing{
+  margin:22px 0 0;
+  color:#f3c68f;
+  font-family:Georgia,serif;
+  font-style:italic;
+  font-size:.95rem;
+  line-height:1.6;
+}
+@media(max-width:360px){
+  .letters16-grid{gap:9px}
+  .letter16{min-height:112px;padding:12px 7px}
+  .letter16-label{font-size:.7rem}
+}
+
+footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
+.hidden{display:none!important}
 </style>
 </head>
 
@@ -987,72 +1068,107 @@ const GIFTS = {
     `
   },
   15:{
-  title:"¿Cómo me empezaste a gustar? ♡",
-  html:`
-    <div class="story15">
-
-      <div class="story15-intro">
-        (Sé que ayer hablamos de eso, pero quiero profundizar más🤗)
+    title:"¿Cómo me empezaste a gustar? ♡",
+    html:`
+      <div class="story15">
+        <div class="story15-intro">
+          (Sé que ayer hablamos de eso, pero quiero profundizar más🤗)
+        </div>
+        <div class="story15-paper">
+          <h3>¿Cómo me empezaste a gustar? ♡</h3>
+          <p>
+            Todo comenzó desde que éramos amigos. Siempre me pareciste bonita y,
+            aunque quizá no lo demostraba, muchas veces tuve la duda de si realmente
+            me gustabas o no.
+          </p>
+          <p>
+            Pero había algo que me detenía: nuestra amistad. Me daba miedo que,
+            si intentaba algo contigo, las cosas cambiaran entre nosotros.
+            Además, en ese momento todavía decía que estaba «extrañando a Mariana».
+            Sin embargo, ahora que lo pienso, creo que inconscientemente utilizaba
+            eso para evitar aceptar lo que empezaba a sentir por ti, porque aparte
+            a ti te gustaba Elías.
+          </p>
+          <p>
+            Llegó tercero y un día Paula me preguntó:
+            «¿Y por qué tú y Valdovinos no son novios?».
+            Yo simplemente contesté: «Pues porque no».
+            Entonces me preguntó algo que me hizo pensar bastante:
+            «¿Y alguna vez has dudado de si te gusta?».
+            Y le respondí con toda sinceridad:
+            «Pues sí, muchas veces».
+          </p>
+          <p>
+            Después vino aquella plática con Mariana en la que le conté sobre ti.
+            Cuando terminé de reflexionar sobre todo, hubo un momento en el que pensé:
+            «Es que sí me gusta. Al coño con la amistad. Necesito decírselo.
+            ¿Qué tal si ella también?».
+          </p>
+          <p>
+            Así que preparé durante todo ese fin de semana la primera carta que te di.
+          </p>
+          <p>
+            Por eso, aunque tal vez haya parecido algo repentino, en realidad era
+            algo que llevaba tiempo guardando. No fue un sentimiento que apareció
+            de la noche a la mañana; fue algo que poco a poco fui descubriendo,
+            hasta que finalmente me atreví a aceptarlo.
+          </p>
+          <p class="story15-ending">
+            Y qué bueno que lo hice, porque si hay algo que agradezco es haberme
+            arriesgado a descubrir qué podía pasar entre nosotros. ♡
+          </p>
+          <div class="story15-heart">❤️</div>
+        </div>
       </div>
-
-      <div class="story15-paper">
-
-        <h3>¿Cómo me empezaste a gustar? ♡</h3>
-
-        <p>
-          Todo comenzó desde que éramos amigos. Siempre me pareciste bonita y,
-          aunque quizá no lo demostraba, muchas veces tuve la duda de si realmente
-          me gustabas o no.
+    `
+  },
+  16:{
+    title:"Lo que quizá no sabes que provocas en mí 🥺",
+    html:`
+      <div class="letters16">
+        <p class="letters16-intro">
+          Hay pequeñas cosas que quizá no notas, pero que hacen que tenerte en mi vida sea todavía más bonito. Toca cada sobre para descubrirlas. ♡
         </p>
 
-        <p>
-          Pero había algo que me detenía: nuestra amistad. Me daba miedo que,
-          si intentaba algo contigo, las cosas cambiaran entre nosotros.
-          Además, en ese momento todavía decía que estaba «extrañando a Mariana».
-          Sin embargo, ahora que lo pienso, creo que inconscientemente utilizaba
-          eso para evitar aceptar lo que empezaba a sentir por ti, porque aparte
-          a ti te gustaba Elías.
+        <div class="letters16-grid" id="letters16Grid">
+          <button class="letter16" type="button" data-letter="0">
+            <span class="letter16-icon">💌</span>
+            <span class="letter16-label">Sobre 1</span>
+          </button>
+
+          <button class="letter16" type="button" data-letter="1">
+            <span class="letter16-icon">💌</span>
+            <span class="letter16-label">Sobre 2</span>
+          </button>
+
+          <button class="letter16" type="button" data-letter="2">
+            <span class="letter16-icon">💌</span>
+            <span class="letter16-label">Sobre 3</span>
+          </button>
+
+          <button class="letter16" type="button" data-letter="3">
+            <span class="letter16-icon">💌</span>
+            <span class="letter16-label">Sobre 4</span>
+          </button>
+
+          <button class="letter16" type="button" data-letter="4" style="grid-column:1/-1;">
+            <span class="letter16-icon">💌</span>
+            <span class="letter16-label">Sobre 5</span>
+          </button>
+
+          <div class="letter16-message" id="letter16Message">
+            Toca un sobre para descubrir el mensaje ♡
+          </div>
+        </div>
+
+        <div class="letters16-counter" id="letters16Counter">0 DE 5 SOBRES ABIERTOS</div>
+
+        <p class="letters16-closing">
+          «Quizá no te das cuenta de todas las pequeñas cosas que cambian cuando estás cerca, pero espero que nunca dudes de lo bonito que es tenerte en mi vida». ♡
         </p>
-
-        <p>
-          Llegó tercero y un día Paula me preguntó:
-          «¿Y por qué tú y Valdovinos no son novios?».
-          Yo simplemente contesté: «Pues porque no».
-          Entonces me preguntó algo que me hizo pensar bastante:
-          «¿Y alguna vez has dudado de si te gusta?».
-          Y le respondí con toda sinceridad:
-          «Pues sí, muchas veces».
-        </p>
-
-        <p>
-          Después vino aquella plática con Mariana en la que le conté sobre ti.
-          Cuando terminé de reflexionar sobre todo, hubo un momento en el que pensé:
-          «Es que sí me gusta. Al coño con la amistad. Necesito decírselo.
-          ¿Qué tal si ella también?».
-        </p>
-
-        <p>
-          Así que preparé durante todo ese fin de semana la primera carta que te di.
-        </p>
-
-        <p>
-          Por eso, aunque tal vez haya parecido algo repentino, en realidad era
-          algo que llevaba tiempo guardando. No fue un sentimiento que apareció
-          de la noche a la mañana; fue algo que poco a poco fui descubriendo,
-          hasta que finalmente me atreví a aceptarlo.
-        </p>
-
-        <p class="story15-ending">
-          Y qué bueno que lo hice, porque si hay algo que agradezco es haberme
-          arriesgado a descubrir qué podía pasar entre nosotros. ♡
-        </p>
-
-        <div class="story15-heart">❤️</div>
-
       </div>
-    </div>
-  `
-},
+    `
+  },
   24:{
     title:"¡Feliz Nochebuena! 🎄✨",
     text:"¡Llegó Nochebuena! 🎁\n\nEspero que hayas disfrutado cada uno de estos 24 días. Eres el mejor regalo que me pudo dar este año.\n\n¡Feliz Navidad, Alondra! Con todo mi cariño, Santiago. ♡"
@@ -1273,6 +1389,54 @@ function handleCardClick(day,unlocked){
           });
 
           showMoment();
+        },50);
+      }
+
+      /* EXPERIENCIA INTERACTIVA DÍA 16 */
+      if(day===16){
+        setTimeout(()=>{
+          const messages=[
+            "Me haces esperar con emoción los días de escuela. Porque es cuando te puedo ver y podemos estar juntos🫶🏼",
+            "Haces que momentos normales se vuelvan recuerdos. A veces no necesitamos hacer algo extraordinario para pasarla bonito; basta con estar juntos.",
+            "Me recuerdas que las cosas bonitas también pueden llegar inesperadamente. Nunca imaginé que nuestra amistad terminaría convirtiéndose en algo tan especial.",
+            "Me haces querer ser una mejor versión de mí. No porque tenga que cambiar para gustarte, sino porque me inspiras a crecer.",
+            "Haces que hasta los días más comunes tengan algo especial. Saber que formas parte de mi vida es una de esas pequeñas cosas que agradezco muchísimo."
+          ];
+
+          const grid=document.getElementById("letters16Grid");
+          const messageBox=document.getElementById("letter16Message");
+          const counter=document.getElementById("letters16Counter");
+
+          if(!grid||!messageBox||!counter)return;
+
+          const buttons=Array.from(grid.querySelectorAll(".letter16"));
+          const openedLetters=new Set();
+
+          buttons.forEach((button,index)=>{
+            button.addEventListener("click",()=>{
+              const isOpened=openedLetters.has(index);
+
+              if(isOpened){
+                messageBox.textContent=messages[index];
+                messageBox.classList.add("visible");
+                return;
+              }
+
+              openedLetters.add(index);
+              button.classList.add("opened");
+              button.querySelector(".letter16-icon").textContent="💖";
+              button.querySelector(".letter16-label").textContent="Abierto ♡";
+
+              messageBox.textContent=messages[index];
+              messageBox.classList.add("visible");
+
+              counter.textContent=`${openedLetters.size} DE 5 SOBRES ABIERTOS`;
+
+              if(openedLetters.size===5){
+                counter.textContent="¡LOS 5 SOBRES ABIERTOS! ♡";
+              }
+            });
+          });
         },50);
       }
 
