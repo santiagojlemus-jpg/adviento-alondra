@@ -805,6 +805,45 @@ h1{font-size:clamp(2.8rem,8vw,4.5rem);font-weight:800;color:var(--white);margin:
   .letter16-label{font-size:.7rem}
 }
 
+/* TARJETAS DÍA 19 */
+.eyes19-intro{
+  margin:0 0 18px;
+  color:#e8c4cd;
+  font-size:.95rem;
+  line-height:1.7;
+  text-align:center;
+}
+.eyes19-list{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  text-align:left;
+}
+.eyes19-card{
+  padding:16px 18px;
+  border-radius:15px;
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(247,223,148,.28);
+  box-shadow:0 8px 18px rgba(0,0,0,.22);
+  animation:storyFade .4s ease both;
+}
+.eyes19-card:nth-child(2){animation-delay:.07s}
+.eyes19-card:nth-child(3){animation-delay:.14s}
+.eyes19-card:nth-child(4){animation-delay:.21s}
+.eyes19-card:nth-child(5){animation-delay:.28s}
+.eyes19-card h3{
+  margin:0 0 6px;
+  color:#f7df94;
+  font-size:1.05rem;
+  font-weight:700;
+}
+.eyes19-card p{
+  margin:0;
+  color:#f5eaee;
+  font-size:.93rem;
+  line-height:1.65;
+}
+
 footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
 .hidden{display:none!important}
 </style>
@@ -878,6 +917,31 @@ function makeHeartCard(label,color,isGold=false){
       </svg>
       <span>${label}</span>
     </div>
+  `;
+}
+
+function escapeHtml(value){
+  return String(value)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#39;");
+}
+
+function renderEyesCards(gift){
+  const cardsHtml=(gift.cards||[])
+    .map(card=>`
+      <div class="eyes19-card">
+        <h3>${escapeHtml(card.title)}</h3>
+        <p>${escapeHtml(card.text)}</p>
+      </div>
+    `)
+    .join("");
+
+  return `
+    <p class="eyes19-intro">${escapeHtml(gift.text||"")}</p>
+    <div class="eyes19-list">${cardsHtml}</div>
   `;
 }
 
@@ -1169,15 +1233,15 @@ const GIFTS = {
       </div>
     `
   },
-    17:{
+  17:{
     title:"Cuando quieras sonreír ❤️",
     text:"¿Recuerdas la vez que me diste un cocazo en la cabeza con mi iPad? JAJAJAJA 😭\n\nNtp, aun así te amo muchísimo. 🥺❤️‍🩹"
   },
-    18:{
+  18:{
     title:"Tres semanas sin ti💔",
     text:"Hoy salimos de vacaciones y, por primera vez desde que somos novios, vamos a pasar tres semanas sin vernos todos los días.\n\nSe me hace raro pensar que no voy a verte en la escuela, que no vamos a poder platicar entre clases o encontrarnos durante el día como acostumbramos.\n\nPero ¿sabes qué? Me gusta pensar que, aunque no nos veamos por un ratito, seguimos teniendo muchísimas cosas que compartir. Y que cuando regresemos, voy a tener todavía más ganas de verte.\n\nDisfruta muchísimo tus vacaciones, mi niña. Te voy a extrañar mucho, pero también voy a estar pensando en ti. ❤️"
   },
-    19:{
+  19:{
     title:"Si pudieras verte desde mis ojos ❤️",
     text:"A veces quisiera que pudieras verte desde mis ojos, aunque fuera por un ratito. Tal vez entenderías por qué me gustas tanto y por qué hay tantas pequeñas cosas de ti que me hacen sonreír...",
     cards:[
@@ -1854,6 +1918,8 @@ function handleCardClick(day,unlocked){
         },50);
       }
 
+    }else if(Array.isArray(gift.cards)){
+      body.innerHTML=renderEyesCards(gift);
     }else{
       body.textContent=gift.text;
     }
