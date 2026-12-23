@@ -880,6 +880,111 @@ h1{font-size:clamp(2.8rem,8vw,4.5rem);font-weight:800;color:var(--white);margin:
   text-align:center;
 }
 
+/* BOLETO / VALE DÍA 23 */
+.voucher23{
+  max-width:440px;
+  margin:8px auto;
+  text-align:center;
+}
+.voucher23-intro{
+  margin:0 0 18px;
+  color:#e8c4cd;
+  font-size:.94rem;
+  line-height:1.65;
+}
+.voucher23-options{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+.voucher23-option{
+  position:relative;
+  border:1px dashed rgba(247,223,148,.55);
+  border-radius:16px;
+  background:linear-gradient(145deg,#fffdf8,#f4e9df);
+  color:#821720;
+  padding:18px 16px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  box-shadow:0 8px 20px rgba(0,0,0,.28);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.voucher23-option:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 24px rgba(0,0,0,.38);
+  border-color:#d92b35;
+}
+.voucher23-option.selected{
+  background:var(--gold-grad);
+  color:#422902;
+  border-style:solid;
+  border-color:#fff3c4;
+}
+.voucher23-tag{
+  font-size:.7rem;
+  font-weight:800;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:#a51e2b;
+}
+.voucher23-option.selected .voucher23-tag{
+  color:#5c3a04;
+}
+.voucher23-title{
+  font-family:Georgia,serif;
+  font-size:1.12rem;
+  font-weight:700;
+  line-height:1.4;
+}
+.voucher23-sub{
+  font-size:.86rem;
+  line-height:1.45;
+  opacity:.9;
+}
+.voucher23-extra{
+  margin-top:14px;
+  text-align:left;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(247,223,148,.28);
+  border-radius:14px;
+  padding:14px;
+}
+.voucher23-extra label{
+  display:block;
+  font-size:.86rem;
+  color:#f3c68f;
+  font-weight:700;
+}
+.voucher23-input{
+  width:100%;
+  margin-top:8px;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(10,3,6,.55);
+  color:#fff;
+  font-family:inherit;
+  font-size:.92rem;
+}
+.voucher23-input:focus{
+  outline:none;
+  border-color:#f7df94;
+}
+.voucher23-status{
+  margin-top:16px;
+  padding:12px 14px;
+  border-radius:12px;
+  background:rgba(247,223,148,.12);
+  border:1px solid rgba(247,223,148,.35);
+  color:#f7df94;
+  font-size:.9rem;
+  font-weight:600;
+  line-height:1.5;
+}
+
 footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
 .hidden{display:none!important}
 </style>
@@ -944,6 +1049,8 @@ footer{text-align:center;color:#a8828c;padding:10px 0 30px;font-size:.85rem}
 <script>
 const CALENDAR_YEAR = 2026;
 const STORAGE_KEY = "primer-diciembre-juntos-v18-opened";
+const VOUCHER23_CHOICE_KEY = "primer-diciembre-juntos-v23-choice";
+const VOUCHER23_NICKNAME_KEY = "primer-diciembre-juntos-v23-nickname";
 
 function makeHeartCard(label,color,isGold=false){
   return `
@@ -1326,7 +1433,7 @@ const GIFTS = {
   },
     22:{
     title:"Crecer juntos ❤️",
-    text:"Quiero verte llegar muy lejos. Quiero aplaudirte cuando triunfes, apoyarte cuando algo sea difícil y también compartir contigo mis propios sueños. Me hace mucha ilusión imaginar todo lo que todavía podemos vivir juntos. ❤️‍🩹",
+    text:"Quiero verte llegar muy lejos, Alondra. Quiero aplaudirte cuando triunfes, apoyarte cuando algo sea difícil y también compartir contigo mis propios sueños. No sé hasta dónde llegaremos, pero me hace mucha ilusión imaginar todo lo que todavía podemos vivir juntos. ❤️‍🩹",
     cards:[
       {
         title:"Verte triunfar 🏀",
@@ -1345,6 +1452,45 @@ const GIFTS = {
         text:"Me gustaría que algún día podamos recordar todas estas etapas, ver cuánto hemos crecido y pensar en todo lo que conseguimos mientras nos acompañábamos."
       }
     ]
+  },
+  23:{
+    title:"Boleto de vale 🎟️♡",
+    html:`
+      <div class="voucher23">
+        <p class="voucher23-intro">
+          Hoy te toca elegir uno de estos dos vales especiales. Toca el que quieras canjear:
+        </p>
+
+        <div class="voucher23-options">
+          <button class="voucher23-option" type="button" data-voucher="salida">
+            <span class="voucher23-tag">BOLETO · VALE 01</span>
+            <span class="voucher23-title">🎟️ Salida a donde quieras y cuando quieras</span>
+            <span class="voucher23-sub">Tú decides el plan, el lugar y el momento.</span>
+          </button>
+
+          <button class="voucher23-option" type="button" data-voucher="apodo">
+            <span class="voucher23-tag">BOLETO · VALE 02</span>
+            <span class="voucher23-title">🏷️ Vale por ponerme un apodo</span>
+            <span class="voucher23-sub">El apodo que elijas hoy será oficial.</span>
+          </button>
+        </div>
+
+        <div class="voucher23-extra hidden" id="voucher23NicknameBox">
+          <label for="voucher23NicknameInput">¿Qué apodo me vas a poner? 👀</label>
+          <input
+            type="text"
+            id="voucher23NicknameInput"
+            class="voucher23-input"
+            maxlength="40"
+            placeholder="Escribe aquí el apodo..."
+          >
+        </div>
+
+        <div class="voucher23-status" id="voucher23Status">
+          Aún no eliges tu boleto. Toca una opción para activarlo ♡
+        </div>
+      </div>
+    `
   },
   24:{
     title:"¡Feliz Nochebuena! 🎄✨",
@@ -1468,6 +1614,57 @@ function handleCardClick(day,unlocked){
 
     if(gift.html){
       body.innerHTML=gift.html;
+
+      /* BOLETO / VALE DÍA 23 */
+      if(day===23){
+        setTimeout(()=>{
+          const optionButtons=Array.from(body.querySelectorAll(".voucher23-option"));
+          const nicknameBox=document.getElementById("voucher23NicknameBox");
+          const nicknameInput=document.getElementById("voucher23NicknameInput");
+          const statusEl=document.getElementById("voucher23Status");
+
+          if(!optionButtons.length||!nicknameBox||!nicknameInput||!statusEl)return;
+
+          let selectedVoucher=localStorage.getItem(VOUCHER23_CHOICE_KEY)||"";
+          nicknameInput.value=localStorage.getItem(VOUCHER23_NICKNAME_KEY)||"";
+
+          function refreshVoucherState(){
+            optionButtons.forEach(btn=>{
+              btn.classList.toggle("selected",btn.dataset.voucher===selectedVoucher);
+            });
+
+            nicknameBox.classList.toggle("hidden",selectedVoucher!=="apodo");
+
+            if(selectedVoucher==="salida"){
+              statusEl.textContent="Elegiste el vale de salida a donde quieras y cuando quieras 🎟️♡";
+            }else if(selectedVoucher==="apodo"){
+              const nick=nicknameInput.value.trim();
+              statusEl.textContent=nick
+                ?`Elegiste ponerme el apodo: "${nick}" 🏷️♡`
+                :"Elegiste el vale por ponerme un apodo. Escríbelo arriba ♡";
+            }else{
+              statusEl.textContent="Aún no eliges tu boleto. Toca una opción para activarlo ♡";
+            }
+          }
+
+          optionButtons.forEach(btn=>{
+            btn.addEventListener("click",()=>{
+              selectedVoucher=btn.dataset.voucher||"";
+              localStorage.setItem(VOUCHER23_CHOICE_KEY,selectedVoucher);
+              refreshVoucherState();
+            });
+          });
+
+          nicknameInput.addEventListener("input",()=>{
+            localStorage.setItem(VOUCHER23_NICKNAME_KEY,nicknameInput.value);
+            if(selectedVoucher==="apodo"){
+              refreshVoucherState();
+            }
+          });
+
+          refreshVoucherState();
+        },50);
+      }
 
       /* INTERACCIÓN TARJETAS DÍA 13 */
       if(day===13){
